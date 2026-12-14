@@ -1,5 +1,5 @@
 const prefix='gpu-lab:'+self.registration.scope+':';
-const version=prefix+'1';
+const version=prefix+'research-1';
 const assets=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const cache=await caches.open(version);
