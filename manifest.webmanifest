@@ -2,7 +2,7 @@
   "id": "./",
   "name": "GPU Lab · GPU 최적화 학습",
   "short_name": "GPU Lab",
-  "description": "커널, 레이어, 모델을 50문제로 공부하는 GPU 아키텍처 실험실",
+  "description": "커널·레이어·모델 연구 사례 50건, 엣지 GPU 수식 실험 18건과 기초 연습 50문제",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
