@@ -1,0 +1,1989 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU Lab</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#192641;--muted:#52627c;--line:#e2e7ef;--tint:#f1efff;--accent:#6645cd;--deep:#4d32a5;--edge:#e2ddfa}
+.B{--tint:#dff8ee;--accent:#078567;--deep:#08654f;--edge:#b4ebda}
+.I{--tint:#e2f0ff;--accent:#2367d4;--deep:#154ca7;--edge:#b9dafe}
+.A{--tint:#f0e6ff;--accent:#7b46ce;--deep:#5f32a7;--edge:#d9c4f7}
+body{margin:0;color:var(--ink);background:#f8f9fc;font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+a,button{color:var(--accent);cursor:pointer;text-decoration:none;touch-action:manipulation}
+a:hover{text-decoration:underline}
+button,input,textarea,select{font:inherit}
+:focus-visible{outline:3px solid #f39c30;outline-offset:4px}
+p{margin:.6em 0 1em}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.34;margin:0;font-weight:800}
+h1{font-size:clamp(27px,3.1vw,38px);margin:6px 0}
+h2{font-size:22px;margin:1.4em 0 .65em}
+h3{font-size:18px;margin:1.5em 0 .5em}
+.icon{height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.row,.bar,.brand,nav,nav a,.metrics,.metrics span,.hero,.target,.resume,.courseHero,.steps,.tabs,.qtop,.measurement,.tool,.listitem{display:flex;align-items:center;gap:12px}
+.row,.hero,.resume,.courseHero{justify-content:space-between;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,main{width:min(1080px,92%);margin:auto}
+.bar{justify-content:space-between;height:78px}
+.brand{font-size:24px;font-weight:900;letter-spacing:-1.2px;color:#192641;gap:13px}
+.mark{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;background:#7352de;border-radius:11px;width:35px;height:32px;box-shadow:0 4px #4735a3;transform:rotate(-7deg)}
+.mark:before,.mark:after{content:"";position:absolute;left:-4px;width:43px;height:4px;background:linear-gradient(90deg,#7352de 12%,transparent 12% 88%,#7352de 88%);top:9px;border-radius:5px}
+.mark:after{top:20px}.mark i{width:5px;height:10px;border-radius:4px;background:white}
+nav a,.back,.plain,.lablink{display:inline-flex;align-items:center;font-weight:700;gap:7px;font-size:15px}
+nav a{border-radius:12px;padding:10px 15px;color:#586982}
+nav a.on,nav a:hover{background:#f0edff;color:#603dcb;text-decoration:none}
+.metrics{font-size:15px;font-weight:800;gap:20px;white-space:nowrap}
+.metrics span{gap:5px}.metrics .icon,.passed .icon{fill:#ffc441;stroke:#eba122}
+#streak .icon{fill:#ff8043;stroke:#f16734}
+main{padding:42px 0 64px}
+.hero{margin-bottom:28px}.hero p{margin:6px 0}
+.eyebrow,.eng,.kicker{font-size:12px;letter-spacing:.12em;font-weight:800;color:var(--accent)}
+.sub,.foot,.mini,.tiny,.key,.back{color:var(--muted)}
+.key,.tiny,.mini,.foot{font-size:14px}.foot{text-align:center;margin-top:28px}
+.foot a{margin-left:8px}
+.target{background:white;border:1px solid var(--line);border-radius:18px;padding:13px 21px 13px 15px;font-size:14px;gap:8px;line-height:1.55}
+.target b{font-size:16px}.ring{width:52px}
+.courses,.homeTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.course,.panel,article,.tool,.unit,.list,.study,.bench,.resume{border:1px solid var(--line);border-radius:22px;background:white;box-shadow:0 4px 0 #e9ecf3}
+.course{overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.course:hover{transform:translateY(-3px)}
+.picture,.courseHero{background-color:var(--tint);background-image:radial-gradient(var(--edge) 1px,transparent 1.4px);background-size:16px 16px;position:relative;color:var(--accent);display:flex;justify-content:center}
+.art{width:100%;height:185px;display:block}
+.badge{background:var(--tint);color:var(--deep);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:800;display:inline-block;white-space:nowrap}
+.picture .badge{background:white;position:absolute;left:16px;top:14px;box-shadow:0 2px 0 var(--edge)}
+.inside{padding:22px 24px 25px;flex:1;display:flex;flex-direction:column}
+.inside h2{font-size:27px;margin:0}
+.inside p{margin:9px 0 22px;flex:1;font-size:15px}
+.track{height:10px;overflow:hidden;background:#edf0f5;border-radius:18px}
+.track i{height:100%;display:block;background:var(--accent);border-radius:18px}
+.inside .track{margin:8px 0 22px}
+button,.btn,.next{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1.5px solid #dbe1ec;background:white;font-weight:750;color:#34435b;box-shadow:0 3px 0 #dfe5ee;border-radius:13px;padding:10px 17px;font-size:15px;transition:transform .12s,background .12s}
+.btn:hover,button:hover,.next:hover,.tool:hover,.listitem:hover,.step:hover,.brand:hover{text-decoration:none}
+.btn:hover,button:hover,.tool:hover,.step:hover{border-color:var(--accent)}
+.primary,.next,button[aria-pressed=true]:not(.choice){background:var(--accent);color:white;border-color:var(--accent);box-shadow:0 4px 0 var(--deep)}
+.primary:hover,.next:hover{filter:brightness(1.06)}
+button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:none}
+.inside .btn{width:100%;font-size:16px}
+.resume{padding:16px 24px;margin-bottom:23px;gap:14px}.resume b{margin-left:14px}
+.homeTools{margin-top:26px;grid-template-columns:repeat(2,1fr)}
+.tool{padding:20px 23px;color:var(--ink);border-radius:18px;gap:16px}
+.tool .icon:first-child{height:45px;width:45px;padding:11px;border-radius:14px;background:#ffefd9;color:#b9650e}
+.tool+.tool .icon:first-child{background:#e8e3ff;color:#6a43d3}
+.tool div,.listitem b{flex:1}.tool span{display:block;color:var(--muted);font-size:14px}
+.courseHero{border-radius:22px;padding:14px 34px;margin:16px auto 24px;justify-content:space-between;color:var(--deep)}
+.courseHero .art{width:195px;height:142px}.courseHero .badge{background:white}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.unit{padding:24px;display:flex;flex-direction:column;gap:24px}
+.unit.now{border:2px solid var(--accent);box-shadow:0 4px 0 var(--edge)}
+.unit h2,.panel h2{margin:4px 0 10px}
+.steps{align-items:flex-start;gap:0;position:relative;margin-top:auto}
+.steps:before{content:"";position:absolute;top:24px;left:17%;right:17%;height:6px;background:var(--edge)}
+.step{flex:1;text-align:center;position:relative;font-size:14px;color:var(--ink);padding:0 5px}
+.step span{background:var(--tint);color:var(--deep);box-shadow:0 4px 0 var(--edge);width:50px;height:50px;display:grid;place-items:center;margin:0 auto 13px;border-radius:50%;font-weight:800;font-size:19px}
+.step b{display:block;min-height:3.3em}
+.step:hover span{transform:translateY(-3px)}
+.step.done span{background:var(--accent);color:white;box-shadow:0 4px var(--deep)}
+.step.miss span{background:#fff1d5;color:#a8600e;box-shadow:0 4px #ffd28b}
+.narrow,article,#lab{max-width:820px;margin:auto}
+.panel,article,.bench,.study{padding:clamp(20px,3.2vw,36px);margin-top:20px}
+article{max-width:980px}
+article h1{font-size:30px;margin-top:18px}
+article p,.question p,.lesson p{line-height:1.8}
+article li{margin-bottom:7px}
+#notice:not([hidden]){text-align:center;background:#fff0dc;padding:12px}
+.qtop{margin-top:24px;font-size:14px;color:var(--muted)}
+.qtop .track{flex:1}.qtop b{color:var(--accent)}.qtop span{white-space:nowrap}
+#bookmark{padding:8px}
+#bookmark[aria-pressed=true] .icon{fill:white}
+.prompt{font-size:18px;line-height:1.75;margin:18px 0 26px}
+.narrow h1{font-size:clamp(22px,3vw,30px)}
+.rule,#info{background:var(--tint);color:var(--deep);padding:16px 20px;border-radius:15px;margin:16px 0}
+.rule p{margin:8px 0 0}
+.choice{margin-bottom:14px;width:100%;text-align:left;justify-content:flex-start;gap:16px;padding:14px 16px;font-size:16px;line-height:1.6}
+.choice span{border:1px solid #d9e1ee;color:#68758d;border-radius:8px;min-width:30px;padding:2px;text-align:center;background:white}
+.choice b{font-weight:550}
+.choice[aria-pressed=true]{background:var(--tint);border-color:var(--accent);box-shadow:0 3px var(--accent);color:var(--deep)}
+.choice[aria-pressed=true] span{background:var(--accent);border-color:var(--accent);color:white}
+button.choice:disabled{opacity:1;cursor:default}
+.choice.right,.correct{background:#e4f8ee!important;color:#09654e!important;border-color:#34bc95!important;box-shadow:none!important}
+.choice.bad,.incorrect{background:#fff1e9!important;color:#913c21!important;border-color:#f5a37a!important;box-shadow:none!important}
+.verdict{padding:18px 20px;margin-top:18px;border-radius:16px}
+.verdict a{font-size:14px;text-decoration:underline;color:inherit}
+.lablink{display:block;margin-top:12px}
+.message,.passed{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.passed{margin:20px 0 0}
+.num{display:flex;gap:14px;align-items:center}
+input[type=range]{vertical-align:middle;max-width:42vw;accent-color:var(--accent)}
+textarea,.num input{border:2px solid #dae1ed;border-radius:13px;display:block;padding:13px;width:100%;margin:14px 0;resize:vertical}
+.num input{font-size:21px;max-width:280px}.num b{white-space:nowrap}
+.action{margin:22px 0 4px}
+.study,.bench{padding:19px 25px}
+.study .panel{border:0;box-shadow:none;padding:0}
+.tabs{margin:24px 0;flex-wrap:wrap}
+.list{overflow:hidden}
+.listitem{color:var(--ink);padding:17px 22px}
+.listitem+.listitem{border-top:1px solid var(--line)}
+.listitem:hover{background:#f1f3fb}
+.key b{color:#235bce}.key em{font-style:normal;color:#a84700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:14px 0;margin:20px 0;gap:8px;font-size:13px;color:var(--muted)}
+.stats strong{display:block;font: bold 23px/1.6 monospace;color:var(--ink)}
+code,pre{font: .92em/1.65 ui-monospace,monospace;background:#edf2f9;border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}
+pre{overflow:auto;padding:16px}pre code{padding:0}
+.scroll{overflow:auto;margin:15px 0}table{border-collapse:collapse;font-size:14px;line-height:1.65;width:100%}
+th,td{padding:11px;border:1px solid #dce3ec;min-width:105px;vertical-align:top}th{background:#eff4fa;text-align:left}tr:nth-child(even){background:#fafbfd}
+summary{cursor:pointer;font-weight:bold;color:var(--accent)}
+article details,#evaluation details{padding:13px;background:#f6f9ff;margin:12px 0;border-radius:8px}
+.measurement{margin:12px 0;font-size:14px}
+.measurement>div{flex:1}.measurement .track{margin-bottom:4px}.measurement .track i{background:#4386dc}.measurement div+div .track i{background:#009671}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;margin:14px 0;font:12px monospace}
+.group{display:flex;gap:2px;align-items:center}.group span{width:25px;color:#677992}.group i{height:19px;flex:1;border-radius:3px;background:#e7ecf3}.group .active{background:#306be0}.group .focus{background:#f48a29;outline:1px solid #8f4412}
+
+.gradeLine{display:grid;grid-template-columns:minmax(145px,22%) 1fr;gap:10px;border-bottom:1px solid #dde5ef;padding:12px 0}
+.gradeLine b{color:#2056c6}#evaluation p{white-space:pre-wrap;overflow-wrap:anywhere}
+#q-checks:not(:empty),#q-evaluation:not(:empty),#checks:not(:empty),#evaluation:not(:empty){margin-top:18px;padding:18px;border-radius:10px;background:#f5f8fc}
+#q-evaluation p{white-space:pre-wrap;overflow-wrap:anywhere}
+#q-evaluation details{padding:12px;background:white;margin:12px 0;border-radius:10px}
+#q-status{color:#1949a4}
+#status{color:#1949a4}select{padding:8px;max-width:100%;border-radius:6px}
+button:disabled{opacity:.55;cursor:wait}
+@media(max-width:620px){.gradeLine{grid-template-columns:1fr}}
+
+@media(max-width:960px){
+ .bar,main{width:94%}
+ nav{gap:3px}nav a{padding:10px}.metrics{gap:8px}
+ .courses,.units,.homeTools{gap:14px}.inside{padding:18px}.art{height:155px}
+ .unit{padding:18px}.picture .badge{top:9px;left:10px}
+}
+@media(max-width:780px){
+ .bar{height:auto;flex-wrap:wrap;padding:16px 4px 8px;gap:16px}
+ nav{order:3;width:100%;justify-content:space-between}
+ nav a{justify-content:center;flex:1;padding:8px 2px;font-size:14px;gap:5px}
+ .brand{font-size:22px}main{padding:22px 0 42px;width:92%}
+ .hero{margin-bottom:16px}.target{padding:6px 10px;width:100%}.target>div{display:flex;flex:1;justify-content:space-between}.ring{width:35px}
+ .courses,.units,.homeTools{grid-template-columns:1fr;gap:18px}
+ .course{flex-direction:row}.course .picture{width:32%}.art{max-width:210px}
+ .picture .art{margin-top:20px;width:130%;flex:none}
+ .picture{overflow:hidden}
+ .inside p{font-size:14px;margin:5px 0 9px}.inside h2{font-size:22px}
+ .inside .btn{padding:7px;font-size:14px}.inside .track{margin:5px 0 12px;height:7px}
+ .inside{padding:14px 14px 17px}.mini,.tiny{font-size:12px}.eng{font-size:10px}
+ .sub{font-size:14px}.resume b{display:block;margin:0}
+ .courseHero{padding:18px}.courseHero .art{height:110px;width:30%}
+ .grid{grid-template-columns:repeat(2,1fr)}.group i{height:13px}
+ .stats strong{font-size:18px}.stats{font-size:12px}.prompt{font-size:16px}
+ button,.btn,.next{padding:9px 12px;font-size:14px}
+ .choice{font-size:15px;padding:10px;gap:10px}.choice span{min-width:24px}
+ .listitem{padding:12px;gap:9px;font-size:14px}.listitem .tiny{display:none}
+ .step{font-size:13px}.unit h2{font-size:19px}article h1{font-size:23px}
+ #address{font-size:12px}.study,.bench{padding:17px}.gradeLine{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+ nav .icon{display:none}.inside p{font-size:13px}.course .picture{width:28%}.qtop{font-size:12px}.target b{font-size:14px}
+ .picture .art{width:142%}.courseHero .art{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<meta name="theme-color" content="#6444cd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GPU Lab">
+<style>footer{text-align:center;color:#52627c;font-size:14px;padding:0 18px calc(24px + env(safe-area-inset-bottom))}footer details{max-width:480px;margin:12px auto}header{padding-top:env(safe-area-inset-top)}</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#home"><span class="mark"><i></i><i></i></span>GPU Lab</a>
+<nav aria-label="주 메뉴">
+<a href="#home" data-icon="book">학습</a>
+<a href="#review" data-icon="refresh">복습</a>
+<a href="#lab" data-icon="flask">실험실</a>
+<a href="#library" data-icon="stack">자료실</a></nav>
+<div class="metrics"><span title="연속 학습 일수" id="streak"></span><span title="누적 경험치" id="points"></span></div>
+</div></header>
+<div id="notice" role="status" hidden></div>
+<main>
+<section id="screen"></section>
+<section id="lab" hidden>
+<div class="eyebrow">실험실　/　MEMORY COALESCING</div>
+<h1>같은 배열, 다른 메모리 접근</h1>
+<p class="sub">256개 원소를 복사합니다. 한 워프가 같은 양을 읽어도 접근하는 32 B 구간 수가 달라질까요?</p>
+<div class="panel">
+<div class="row"><div><button id="a">A　연속 접근</button> <button id="b">B　간격 8</button></div>
+<label>Warp <input type="range" min="0" max="7" value="0" id="warp"> <b id="wn"></b></label></div>
+<div class="stats"><div>워프당 유효 읽기<strong>128 B</strong></div><div>선택 워프의 sector 수<strong id="count"></strong></div><div>CTA의 고유 sector 수<strong>32</strong></div></div>
+<div class="row"><b>입력 배열 X</b><div class="key">한 묶음 = 32 B　 <b>■ 선택 워프</b>　<em>■ 선택 lane</em></div></div>
+<div class="grid" id="map"></div>
+<div class="row"><label>Lane <input type="range" min="0" max="31" value="0" id="lane"> <b id="ln"></b></label><code id="address"></code></div>
+<p id="info"></p>
+<div class="row key"><span>교육용 주소 계산 · 32 B 정렬 · 원소당 4 B · GPU 실측 없음</span><button id="reset">초기화</button></div>
+</div>
+
+<details class="bench"><summary>RTX 4090에서 실측한 결과 보기</summary><p>128 MiB 복사 · CUDA Events 24쌍 · NCU 별도 실행</p><div class="measurement"><b>A</b>
+        <div><div class="track"><i style="width:12.5%"></i></div>4 sectors / load request</div>
+        <div><div class="track"><i style="width:90.88874796875001%"></i></div>290.844 µs / 복사</div></div><div class="measurement"><b>B</b>
+        <div><div class="track"><i style="width:100.0%"></i></div>32 sectors / load request</div>
+        <div><div class="track"><i style="width:90.88000281250001%"></i></div>290.816 µs / 복사</div></div><p>워프의 요청당 sector 수는 8배였지만 두 시간의 중앙값 차이는 0.03 µs 미만입니다.
+    두 경우 모두 DRAM 읽기는 약 128 MiB였습니다. 이 실험만으로 어떤 캐시가 얼마나 기여했는지는 알 수 없습니다.</p>
+    <a href="#METRICS">측정 조건과 원본 수치 보기 →</a></details>
+<div id="labnote"></div>
+</section>
+<article id="LAB_01" hidden><a href="#library">← 자료실</a><h1>기초 실습 · 같은 배열을 복사하는데 메모리 요청 수가 달라질까?</h1>
+<p><a href="#CURRICULUM">01단원</a> · <a href="#LAB_02">통합 실습으로 이동</a> · <a href="#REFERENCES">근거 자료</a></p>
+<h2>문제</h2>
+<p>서로 겹치지 않는 배열 X와 Y에 대해 <code>Y[i] = X[i]</code>를 실행한다. CTA 하나가 4 B짜리 원소 256개를 복사한다. 두 배열의 시작 주소는 32 B 경계에 맞아 있다. 각 thread는 한 원소를 읽고 같은 인덱스에 쓴다. 입력값에 대한 산술 연산은 없다.</p>
+<p>한 CTA에 warp가 8개 있다. warp 번호를 w=0…7, warp 안의 lane 번호를 ℓ=0…31이라 하자. 아래 표의 i는 CTA가 담당하는 256개 원소 안에서의 인덱스다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>배치</th>
+<th>인덱스 i</th>
+<th>warp 0에서 처음 네 lane이 맡는 원소</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>32w + ℓ</td>
+<td>0, 1, 2, 3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>8ℓ + w</td>
+<td>0, 8, 16, 24</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>먼저 예측하라.</strong> 두 배치에서 복사 결과가 같은지, 한 warp의 load가 몇 개의 32 B 구간(sector)에 걸치는지, DRAM 읽기와 전체 시간이 같은 비율로 바뀔지 적는다. 각 warp가 32개 lane을 모두 사용하고 단일 scalar load와 store를 실행한다고 가정한다.</p>
+<ol>
+<li>X의 첫 32개 원소를 8개씩 네 칸에 적는다. 각 칸에 접근하는 warp 번호를 A와 B에 대해 표시한다.</li>
+<li>warp별로 접근한 sector 수의 합과 CTA 전체가 접근한 <strong>서로 다른</strong> sector 수를 따로 구한다.</li>
+<li>읽기와 쓰기의 유효 바이트를 센다. 어느 경계의 값을 관측해야 두 배치를 구별하기 쉬운가?</li>
+<li>속도 차이를 설명하는 가설 하나와 그 가설이 틀렸다고 판단할 관측 하나를 적는다.</li>
+</ol>
+<details>
+<summary>힌트 · 같은 주소 구간이 다시 등장하는가?</summary>
+<p>원소 i는 입력의 시작 주소를 기준으로 <code>floor(4i/32)</code>번 sector에 속한다. B의 warp 0과 warp 1이 읽는 <strong>원소</strong>와 <strong>sector</strong>를 각각 비교하라.</p>
+</details>
+<details>
+<summary>해설 · 한 번에 묶이는 요청과 전체 데이터량</summary>
+<p>A는 8행 32열의 배열을 한 행씩 읽는다. B는 32행 8열로 본 같은 배열을 한 열씩 읽는다. 두 경우 모두 0…255를 정확히 한 번씩 방문하며 출력도 같다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>읽기 기준</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>warp 한 개가 읽는 유효 데이터</td>
+<td style="text-align:right">128 B</td>
+<td style="text-align:right">128 B</td>
+</tr>
+<tr>
+<td>warp 한 개가 접근한 sector 수</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">32</td>
+</tr>
+<tr>
+<td>8개 warp의 sector 수 합</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">256</td>
+</tr>
+<tr>
+<td>CTA 전체에서 중복을 제거한 sector 수</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">32</td>
+</tr>
+<tr>
+<td>CTA당 유효 읽기 / 쓰기</td>
+<td style="text-align:right">1 KiB / 1 KiB</td>
+<td style="text-align:right">1 KiB / 1 KiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>A에서는 연속된 8개 lane이 한 sector를 공유한다. B에서는 한 warp의 32개 lane이 서로 다른 sector에 접근한다. 다음 warp는 같은 sector의 다른 원소를 읽는다. 워프 단위로 센 sector 수의 합은 8배가 되지만 캐시에서 처리된 요청이 있을 수 있어 DRAM 전송량이나 실행 시간의 배수는 여기서 정할 수 없다.</p>
+<p>이 계산은 <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#coalesced-access-to-global-memory">NVIDIA의 global memory coalescing 설명</a>에 따른 주소 모형이다. 실측치는 없다.</p>
+</details>
+<h2>판별 실험</h2>
+<ul>
+<li><strong>측정 구간을 정한다.</strong> 두 CUDA 커널에서 같은 수의 CTA와 동일한 입력을 쓴다. 256개짜리 구간을 충분히 많이 복사하고 초기화와 결과 검증은 Events 구간 밖에 둔다. 참조 출력과 모든 원소가 일치하는지 확인한다.</li>
+<li><strong>요청을 확인한다.</strong> SASS에서 load/store 폭과 주소 계산의 차이를 확인한다. NCU에서 global load의 sectors/request, store의 sectors/request, L2와 DRAM 바이트를 따로 기록한다. 실제 명령이 가정과 다르면 계산부터 수정한다.</li>
+<li><strong>원인을 분리한다.</strong> 이 복사는 읽기와 쓰기 배치가 함께 변한다. 읽기만 비교하려면 다음 실습의 CTA별 정수 합으로 바꾼다. 같은 256개 입력을 A와 B 순서로 읽고, 동일한 reduction을 거쳐 CTA마다 합 하나만 기록한다. 오버플로가 없는 입력을 사용한다.</li>
+<li><strong>결론을 제한한다.</strong> sector 수가 늘어도 DRAM bytes가 비슷하다면 DRAM 전송량 증가만으로 시간 차이를 설명하기 어렵다. 주소 계산 명령 수와 캐시 계층의 처리량도 조사한다.</li>
+</ul>
+<p><strong>다음 문제</strong>에서 CTA별 합을 직렬로 계산하는 방식과 트리로 합치는 방식의 덧셈 수, 가장 긴 의존 경로, 동기화 비용을 비교하라. 이렇게 얻은 결과를 행렬곱의 K축 분할에 적용해 본다.</p>
+</article><article id="LAB_02" hidden><a href="#library">← 자료실</a><h1>통합 실습 · 타일이 커지면 GEMM이 빨라질까?</h1>
+<p><a href="#CURRICULUM">07단원</a> · <a href="#MODELS">계산식</a> · <a href="#REFERENCES">근거 자료</a> · <a href="#LAB_01">기초 실습</a></p>
+<p><strong>이 원고는 학습 흐름을 검토하기 위한 예제다.</strong> 아래 수치는 손계산과 가상 입력이다. GPU 측정 결과는 없다.</p>
+<h2>문제</h2>
+<p>하나의 추론 연산 <code>C = XW</code>를 두 가지 커널로 계산하려 한다. 팀원이 큰 타일을 쓰면 W를 덜 읽으니 더 빠를 것이라고 예상했다. 이 예측을 지지하거나 뒤집을 수 있는 실험을 설계하라.</p>
+<ul>
+<li>X는 [1536,1024], W는 [1024,1024], C는 [1536,1024]다. X, W, C는 FP16, 누산은 FP32다. 기존 C, bias와 activation은 읽지 않는다.</li>
+<li>CTA 하나가 한 출력 타일을 완성한다. K 단계마다 필요한 X와 W 조각을 한 번씩 요청한다. 단계 두 개를 위한 shared buffer를 둔다. padding과 별도 scratch는 없다.</li>
+<li><a href="https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29">RTX 4090 제품 사양</a>과 <a href="https://docs.nvidia.com/cuda/ada-tuning-guide/index.html">Ada 자원 한도</a>를 사용한다. SM은 128개, SM당 warp 48개, CTA 24개, register 65,536개, shared carveout은 100 KiB로 가정한다. CTA마다 예약분 1 KiB를 더한다.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>바꿀 조건</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출력 타일 m×n</td>
+<td style="text-align:right">64×64</td>
+<td style="text-align:right">128×64</td>
+</tr>
+<tr>
+<td>K 단계 k</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">64</td>
+</tr>
+<tr>
+<td>threads/CTA</td>
+<td style="text-align:right">256</td>
+<td style="text-align:right">256</td>
+</tr>
+<tr>
+<td>stages</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>register/thread 가정값</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">80</td>
+</tr>
+</tbody>
+</table></div>
+<p>register 수는 두 구현의 자원 민감도를 보기 위한 가상 입력이다. 실제 컴파일 후에는 교체해야 한다. 추가 할당 단위와 분할 제약은 이 문제에서 무시한다.</p>
+<h3>해설을 열기 전에</h3>
+<ol>
+<li>MAC, FLOPs, 모든 입력이 경계 밖에 있을 때의 필수 입출력 바이트를 계산하라.</li>
+<li>두 매핑이 요청하는 X, W, C 바이트를 따로 세라. 이 합을 DRAM Roofline에 쓸 수 있는 조건을 적어라.</li>
+<li>각 CTA의 shared memory, resident CTA/SM 상한, 이론 occupancy, grid와 마지막 wave 충전율을 구하라.</li>
+<li>상주 warp 수만으로 발행률을 결정할 수 있는가? 같은 수의 warp가 서로 다른 발행률을 보일 조건을 만들어라.</li>
+<li>어느 쪽이 더 빠를 것 같은가? <strong>예측을 뒤집을 관측</strong>과 <strong>그 관측을 확인할 대조군</strong>을 하나씩 적어라.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>내 예측</th>
+<th>작성란</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>예상 순위와 전제</td>
+<td></td>
+</tr>
+<tr>
+<td>가장 강한 경쟁 가설</td>
+<td></td>
+</tr>
+<tr>
+<td>바꿀 변수와 고정할 변수</td>
+<td></td>
+</tr>
+<tr>
+<td>가설을 기각할 시간·카운터 변화</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>힌트 1 · 타일과 재사용</summary>
+<p>출력 타일의 열 방향 개수를 세면 X의 같은 행을 몇 CTA가 요청하는지 알 수 있다. 행 방향 개수는 W의 같은 열에 영향을 준다. 서로 다른 CTA의 요청이 캐시에서 만날 가능성을 남겨 둔다.</p>
+</details>
+<details>
+<summary>힌트 2 · 상주와 발행</summary>
+<p>CTA당 warp 수를 먼저 구하고 shared와 register가 허용하는 CTA 수를 별도로 계산한다. 상주한 warp의 다음 명령이 모두 직전 load를 기다리는 순간도 그려 본다.</p>
+</details>
+<details>
+<summary>해설 A · 수식과 바이트</summary>
+<pre><code class="language-text">M = 1536, N = K = 1024
+MAC = MNK = 1,610,612,736
+F = 2MNK = 3,221,225,472 FLOPs
+Q_comp = 2(MK + KN + MN) B = 3 + 2 + 3 MiB = 8 MiB
+F/Q_comp = 384 FLOP/B
+</code></pre>
+<p>입력이 경계 바깥에 있고 마지막 C를 그 경계 밖에 돌려주는 조건에서 얻은 필수량이다. 실제 구현이 이 양만 이동할 수 있는지는 저장 용량과 재사용 순서에 달려 있다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>유도</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>출력 타일 행 수 u, 열 수 v</td>
+<td style="text-align:right">24, 16</td>
+<td style="text-align:right">12, 16</td>
+</tr>
+<tr>
+<td>X 요청량 = 3 MiB × v</td>
+<td style="text-align:right">48 MiB</td>
+<td style="text-align:right">48 MiB</td>
+</tr>
+<tr>
+<td>W 요청량 = 2 MiB × u</td>
+<td style="text-align:right">48 MiB</td>
+<td style="text-align:right">24 MiB</td>
+</tr>
+<tr>
+<td>C 쓰기</td>
+<td style="text-align:right">3 MiB</td>
+<td style="text-align:right">3 MiB</td>
+</tr>
+<tr>
+<td>CTA 요청량 합</td>
+<td style="text-align:right">99 MiB</td>
+<td style="text-align:right">75 MiB</td>
+</tr>
+<tr>
+<td>요청량 기준 산술 강도</td>
+<td style="text-align:right">31.03 FLOP/B</td>
+<td style="text-align:right">40.96 FLOP/B</td>
+</tr>
+</tbody>
+</table></div>
+<p>W 요청은 절반으로 줄고 총 요청량은 약 24.2% 줄어든다. 같은 요청이 L2에서 처리되거나 transaction 낭비가 있으면 이 차이가 DRAM에서 그대로 나타나지 않는다. 모든 요청이 중간 캐시에서 재사용되지 않고 전송 단위 낭비도 없으며 최종 쓰기까지 관측한다는 강한 가정을 덧붙여야 이 값을 DRAM 전송량으로 놓을 수 있다.</p>
+<p>예컨대 두 구현 모두 이 가정에서 같은 DRAM 대역폭에 도달하고 전송만 시간을 결정한다면 예상 시간비는 <code>t_A/t_B = 99/75 = 1.32</code>다. 이 값은 특정 가설의 예측이다. 다른 가설에서는 순위도 달라질 수 있다.</p>
+</details>
+<details>
+<summary>해설 B · 자원과 warp 타임라인</summary>
+<p>공유할 X와 W 조각을 두 벌씩 두므로 <code>D_user = 2 stages × 2 B × k × (m+n)</code>이다. 한 CTA는 8 warp를 쓴다. 두 설정 모두 thread와 warp 한도는 각각 6 CTA다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>계산</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTA당 사용자 shared + 예약분</td>
+<td style="text-align:right">32 + 1 KiB</td>
+<td style="text-align:right">48 + 1 KiB</td>
+</tr>
+<tr>
+<td>shared 기준 한도</td>
+<td style="text-align:right">floor(100/33) = 3</td>
+<td style="text-align:right">floor(100/49) = 2</td>
+</tr>
+<tr>
+<td>register 기준 한도</td>
+<td style="text-align:right">floor(65536/16384) = 4</td>
+<td style="text-align:right">floor(65536/20480) = 3</td>
+</tr>
+<tr>
+<td>상주 CTA/SM 상한과 제한 자원</td>
+<td style="text-align:right">3, shared</td>
+<td style="text-align:right">2, shared</td>
+</tr>
+<tr>
+<td>이론 occupancy</td>
+<td style="text-align:right">24/48 = 50%</td>
+<td style="text-align:right">16/48 ≈ 33.3%</td>
+</tr>
+<tr>
+<td>grid / 동시 상주 슬롯</td>
+<td style="text-align:right">384 / 384</td>
+<td style="text-align:right">192 / 256</td>
+</tr>
+<tr>
+<td>이산 wave 수와 마지막 충전율</td>
+<td style="text-align:right">1회, 100%</td>
+<td style="text-align:right">1회, 75%</td>
+</tr>
+<tr>
+<td>가득 찬 SM에서 4개 SMSP로 균등 배분한 예시</td>
+<td style="text-align:right">6, 6, 6, 6</td>
+<td style="text-align:right">4, 4, 4, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>B의 33.3%는 SM 한 개가 자원을 가득 썼을 때의 상한이다. grid 전체가 192 CTA여서 모든 SM에 2 CTA씩 둘 수는 없다. 한 순간에 모두 상주한다고 가정해도 장치 전체 슬롯 기준 warp 비율은 <code>192×8/(128×48)=25%</code>다. 이 비율도 시간 평균 실측 occupancy와 다르다.</p>
+<p><strong>워프 네 개를 둔 가상 SMSP</strong>로 발행률을 따로 생각해 보자. 한 cycle에 한 명령, pipe의 수용 간격은 1, 각 warp의 두 번째 명령은 첫 명령의 결과를 사용한다. 숫자는 발행한 warp ID다.</p>
+<pre><code class="language-text">cycle       0 1 2 3 4 5 6 7 8 9 10 11
+latency 4   0 1 2 3 0 1 2 3 · ·  ·  ·
+latency 8   0 1 2 3 - - - - 0 1  2  3
+</code></pre>
+<p>앞의 여덟 cycle만 비교하면 발행 횟수는 8회와 4회다. 하이픈은 다음 명령이 의존성 때문에 대기한 슬롯, 점은 더 발행할 명령이 없는 구간이다. 이 표는 두 GEMM의 실제 명령열과 무관하다. 발행률을 해석하려면 독립 명령 수와 지연도 알아야 한다.</p>
+</details>
+<details>
+<summary>해설 C · 경쟁 가설과 실험 설계</summary>
+<p>A와 B를 바꾸면 register, grid, 재사용과 누산기 수가 함께 변한다. 단순 시간 차이만으로 인과관계를 정할 수 없다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>가설</th>
+<th>제안하는 개입</th>
+<th>지지하는 관측</th>
+<th>설명을 약화하는 관측</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W의 중복 읽기가 DRAM 비용을 키운다</td>
+<td>같은 주소를 반복하는 조건과 서로 다른 큰 버퍼를 순환하는 조건을 분리한다. 같은 shape, 정밀도, layout, 반복 수를 유지한다.</td>
+<td>재사용이 낮은 조건에서 B의 DRAM read와 시간이 함께 줄고, 재사용이 높아지면 격차가 준다.</td>
+<td>두 조건에서 DRAM read가 비슷한데 시간 차이가 유지된다.</td>
+</tr>
+<tr>
+<td>상주량 감소가 지연 은닉을 어렵게 한다</td>
+<td>A 바이너리에서 사용하지 않는 dynamic shared를 추가 예약해 상주 한도를 3에서 2로 낮춘다. 실제 변화는 API와 NCU로 확인한다.</td>
+<td>eligible과 issue가 낮아지고 정규화한 시간이 늘어난다.</td>
+<td>상주 한도가 낮아져도 발행률과 시간에 변화가 없다.</td>
+</tr>
+<tr>
+<td>의존성이 발행을 막는다</td>
+<td>작은 대조 커널에서 총 명령 수를 맞추고 독립 누산기 수만 늘린다. SASS, register와 상주 한도를 확인한다.</td>
+<td>같은 상주량에서 eligible과 issue가 늘고 시간이 줄어든다.</td>
+<td>독립성이 늘어도 pipe 포화와 시간이 유지된다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 번째 실험은 L1 carveout 변경을 확인하고, 한도가 바뀌지 않는 범위에서도 예약량을 바꾸는 대조군을 둔다. 세 번째 실험은 기제를 분리해 보는 보조 증거다. 실제 GEMM에서도 동일한 변화가 관측되는지 확인해야 한다.</p>
+<p>정확도를 확인한 뒤 일반 실행에서 시작·끝 CUDA Events를 같은 stream에 기록해 A/B 시간을 비교한다. 별도의 NCU에서 카운터와 replay 설정, NSYS에서 전체 경로의 공백과 중첩을 기록한다. <a href="#REFERENCES">측정 기준</a>을 따른다. 예를 들어 직렬 경로의 20%에 해당하는 커널이 1.32배 빨라졌다고 가정하면 추가 비용이 없을 때 전체 개선은 <code>1/(0.8+0.2/1.32) ≈ 1.051배</code>다. 이득을 평가할 때 측정 변동과 전체 목표 지연도 고려한다.</p>
+</details>
+<h2>전이 문제 · 출력이 작고 K가 길 때도 같은 선택을 할까?</h2>
+<p>M=N=128, K=4096인 행렬곱을 생각하자. 앞의 정밀도를 유지하고 출력 타일은 16×16이다. 128개 SM을 활용하려고 세 방법을 검토한다.</p>
+<ol>
+<li>출력 타일을 그대로 둔다.</li>
+<li>출력 타일을 16×8로 줄인다.</li>
+<li>출력 타일은 그대로 두고 K를 둘로 나눠 FP32 부분합을 별도 버퍼에 저장한 뒤 두 번째 커널에서 합친다.</li>
+</ol>
+<p>각 방법에서 본체 CTA 수와 X, W의 요청량을 비교하라. 두 번째 방법과 세 번째 방법이 모두 128개 CTA를 만들더라도 비용이 다른 이유는 무엇인가?</p>
+<details>
+<summary>해설 · 병렬성을 얻기 위해 어디에 비용을 쓰는가?</summary>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>매핑</th>
+<th style="text-align:right">본체 CTA 수</th>
+<th style="text-align:right">X 요청</th>
+<th style="text-align:right">W 요청</th>
+<th>추가 비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16×16</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">8 MiB</td>
+<td style="text-align:right">8 MiB</td>
+<td>일부 SM에만 일을 줄 수 있다.</td>
+</tr>
+<tr>
+<td>16×8</td>
+<td style="text-align:right">128</td>
+<td style="text-align:right">16 MiB</td>
+<td style="text-align:right">8 MiB</td>
+<td>X의 같은 행을 읽는 열 타일 수가 두 배다.</td>
+</tr>
+<tr>
+<td>16×16, Split-K=2</td>
+<td style="text-align:right">128</td>
+<td style="text-align:right">8 MiB</td>
+<td style="text-align:right">8 MiB</td>
+<td>부분합 쓰기·읽기 256 KiB, 병합 덧셈과 추가 launch가 필요하다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>X와 W의 크기는 각각 1 MiB다. 세 방법 모두 최종 C 쓰기는 32 KiB다. K를 나누면 각 CTA가 K의 절반씩 읽는다. 두 부분합의 저장 공간은 2×128×128×4 B = 128 KiB이고 같은 양을 다시 읽는다. 이 표는 데이터 요청을 세는 모형이다. 실제 시간은 타일의 연산 효율, 캐시 재사용, 병합 커널의 지연에도 좌우된다.</p>
+</details>
+<p><strong>다음 실험</strong>에서는 독립 행렬곱의 개수만 늘려 보자. 원래 타일로도 모든 SM에 일을 줄 수 있게 되면 K 분할의 이점이 어느 조건에서 사라질지 예측하라.</p>
+</article><article id="METRICS" hidden><a href="#library">← 자료실</a><h1>RTX 4090 실측 · 한 워프가 읽는 구간이 8배면 복사 시간도 8배일까?</h1>
+<p><a href="#LAB_01">기초 실습</a>에서 먼저 예측을 적어 보자. 아래는 실행 기록이 남아 있는 한 번의 실험이다. <strong>한 요청이 접근한 32 B 구간은 4개에서 32개로 늘었다. 두 배치의 DRAM 읽기량은 약 128 MiB, 복사 시간 중앙값은 약 291 µs로 비슷했다.</strong></p>
+<h2>1. 주소를 종이에 그려 보기</h2>
+<p>복사 커널은 4 B 정수 33,554,432개를 X에서 Y의 같은 위치로 복사한다. CTA 131,072개에 각각 256 threads를 배치한다. CTA 내부의 warp 번호를 w, lane 번호를 ℓ이라고 하자.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>배치</th>
+<th>CTA 안의 원소 인덱스</th>
+<th>warp 하나가 읽는 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · 연속</td>
+<td>32w + ℓ</td>
+<td>이웃한 8개 lane이 한 sector를 공유한다.</td>
+</tr>
+<tr>
+<td>B · 간격 8</td>
+<td>8ℓ + w</td>
+<td>lane마다 서로 다른 sector를 읽고 다음 warp가 같은 sector의 다른 원소를 읽는다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 배치의 한 CTA는 같은 256개 원소, 즉 32개 고유 sector를 읽는다. <strong>warp별 sector 수를 더하면</strong> A는 8×4 = 32, B는 8×32 = 256이다. 이 합은 여러 요청에 등장하는 구간을 매번 센다. <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#coalesced-access-to-global-memory">NVIDIA의 coalescing 설명</a>과 비교해 보자.</p>
+<h2>2. Nsight Compute로 확인한 요청과 전송량</h2>
+<p>NCU 원본 CSV에서 <code>permute_copy&lt;0&gt;</code>이 A, <code>permute_copy&lt;1&gt;</code>이 B다. 아래 값은 각 커널 한 번의 실행을 대상으로 수집했다. 원본을 읽을 때는 경고와 연결 메시지를 건너뛰고 <code>&quot;ID&quot;</code>로 시작하는 헤더 다음의 단위 행을 분리한다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>측정 항목</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1TEX global load requests</td>
+<td style="text-align:right">1,048,576</td>
+<td style="text-align:right">1,048,576</td>
+</tr>
+<tr>
+<td>L1TEX global load sectors</td>
+<td style="text-align:right">4,194,304</td>
+<td style="text-align:right">33,554,432</td>
+</tr>
+<tr>
+<td>요청당 읽기 sector 수 · 위 두 값의 비</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">32</td>
+</tr>
+<tr>
+<td>L1TEX global store requests</td>
+<td style="text-align:right">1,048,576</td>
+<td style="text-align:right">1,048,576</td>
+</tr>
+<tr>
+<td>L1TEX global store sectors</td>
+<td style="text-align:right">4,194,304</td>
+<td style="text-align:right">33,554,432</td>
+</tr>
+<tr>
+<td>DRAM 읽기량 (B)</td>
+<td style="text-align:right">134,222,208</td>
+<td style="text-align:right">134,223,104</td>
+</tr>
+<tr>
+<td>DRAM 쓰기량 (B)</td>
+<td style="text-align:right">85,935,104</td>
+<td style="text-align:right">86,561,664</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>요청당 sector 수</strong>는 <code>l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum</code>을 <code>l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum</code>으로 나눈다. 쓰기는 두 열의 <code>op_ld</code>를 <code>op_st</code>로 바꾼다. 이 커널의 읽기 요청 수는 131,072 CTA × 8 warp와 일치한다.</li>
+<li><strong>DRAM 읽기와 쓰기</strong>는 <code>dram__bytes_read.sum</code>과 <code>dram__bytes_write.sum</code>을 직접 사용한다. B의 L1TEX 읽기 sector 합에 32 B를 곱하면 1 GiB지만 DRAM에서 관측한 읽기량은 약 128 MiB다. 어느 캐시가 얼마나 기여했는지는 이 카운터만으로 분리할 수 없다.</li>
+<li>두 커널 모두 출력 전체가 입력과 일치했다. DRAM 쓰기는 약 82 MiB로 논리 출력 128 MiB보다 작다. 커널 측정 구간과 캐시의 쓰기 반영 시점이 다를 수 있다. 이 차이를 누락된 출력이나 특정 캐시의 적중률로 해석할 근거는 없다.</li>
+</ul>
+<h2>3. CUDA Events로 잰 일반 실행 시간</h2>
+<p>설정과 반복별 시간을 함께 본다. 두 커널을 번갈아 총 32회 예열한 다음 A→B와 B→A 순서를 교대로 사용해 24쌍을 측정했다. 한 표본은 같은 커널 16회 실행의 경과 시간을 16으로 나눈 값이다. 입력 준비와 결과 검증은 측정 구간 밖이다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>배치</th>
+<th style="text-align:right">표본 수</th>
+<th style="text-align:right">1사분위 Q1 (µs)</th>
+<th style="text-align:right">중앙값 (µs)</th>
+<th style="text-align:right">3사분위 Q3 (µs)</th>
+<th style="text-align:right">IQR (µs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">290.816</td>
+<td style="text-align:right">290.844</td>
+<td style="text-align:right">290.952</td>
+<td style="text-align:right">0.136</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">290.752</td>
+<td style="text-align:right">290.816</td>
+<td style="text-align:right">290.944</td>
+<td style="text-align:right">0.192</td>
+</tr>
+</tbody>
+</table></div>
+<p>요약 JSON은 Python의 <code>statistics.quantiles(method=&quot;inclusive&quot;)</code>를 쓴다. IQR은 Q3−Q1이다. 같은 pair에서 B−A를 먼저 구하면 차이의 중앙값은 −0.022 µs이고 가운데 50%는 −0.146~+0.062 µs다. 이는 표본의 산포이며 신뢰구간과 다르다. 이 결과만으로 한쪽이 일관되게 빠르다고 말하기 어렵다.</p>
+<p><strong>측정 한계</strong>도 확인하자. NCU는 별도 실행에서 커널마다 4개 pass를 사용했다. 캐시 제어는 <code>all</code>, 클록 제어는 <code>none</code>이었다. <a href="https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html">프로파일러의 replay와 캐시 제어</a>가 일반 실행 조건을 바꿀 수 있다. NCU의 DRAM 바이트를 별도 Events 시간으로 나눠 같은 실행의 실측 대역폭처럼 보고하지 않는다. 두 버전은 읽기와 쓰기 배치가 함께 바뀌므로 읽기만의 시간 효과도 분리되지 않는다.</p>
+<h2>4. 다시 측정하기</h2>
+<p>기록된 환경은 RTX 4090 128 SM, 드라이버 595.112.07, CUDA 12.5.82, NCU 2025.4.1.0이다. Persistence Mode는 Disabled였고 실험에 켤 필요가 없다. 실행 스크립트는 <code>sm_89</code>로 빌드한다. 프로젝트 루트에서 아래 명령을 사용한다.</p>
+<pre><code class="language-bash">python3 experiments/run.py experiments/rtx4090_03
+</code></pre>
+<p>기존 결과를 보호하기 위해 출력 폴더는 매번 새 이름을 쓴다. <code>nvidia-smi</code>와 <code>nvcc</code>가 PATH에 있어야 한다. <code>ncu</code>가 없으면 Events만 수집하며, 설치되어 있어도 카운터 권한 등으로 수집이 실패할 수 있다. <code>run.log</code>의 종료 코드와 실제 CSV 열을 확인한다.</p>
+<p>첫 시도는 링커가 <code>libcudadevrt.a</code>와 <code>libcudart_static.a</code>를 찾지 못해 측정 전에 끝났다. 같은 오류가 나면 두 파일이 설치된 디렉터리를 확인하고 해당 실행에만 경로를 지정한다. 아래 예시의 CUDA_HOME은 사용하는 Toolkit 경로다.</p>
+<pre><code class="language-bash">CUDA_LIB=&quot;$CUDA_HOME/targets/x86_64-linux/lib&quot;
+LIBRARY_PATH=&quot;$CUDA_LIB${LIBRARY_PATH:+:$LIBRARY_PATH}&quot; python3 experiments/run.py experiments/rtx4090_04
+</code></pre>
+<p><strong>다음 질문</strong> · 읽기 배치만 바꾸고 CTA마다 정수 합 하나를 출력하면 두 배치의 시간 차이가 달라질까? 동일한 reduction과 출력 위치를 유지하고, 어떤 관측이 자신의 가설을 기각할지 먼저 기록하자.</p>
+</article><article id="CURRICULUM" hidden><a href="#library">← 자료실</a><h1>커리큘럼 · 수식에서 연구 문제까지</h1>
+<p><a href="#LAB_01">첫 실습</a> · <a href="#REFERENCES">참고 자료</a></p>
+<p><strong>공통 과정은 7개 모듈, 16개 단원과 독립 연구 1건이다.</strong> 모델을 고르기 전에 한 warp의 메모리 접근부터 분석한다. 주당 5~7시간을 가정하되 단원별 산출물을 기준으로 진도를 정한다. <a href="#OPTIONAL">AI 응용과 논문 사례</a>는 필요한 시점에 따로 공부할 수 있다.</p>
+<h2>선수 관계</h2>
+<pre><code class="language-text">01 주소와 측정 ─┬→ 02 원소별 연산·reduction → 05 하한과 Roofline ─┐
+              └→ 03 SM 자원 → 04 워프·메모리 → 06 지연 모델 ─┴→ 07 타일 배치
+07 → 08 부분합 → 09 인과 실험 → 10 커널 변환 → 11 실행 경로
+02 + 05 + 07 → 12 통계와 정규화 → 13 역전파·갱신
+10 + 12 → 14 레이아웃과 연산 결합
+09 → 15 논문 분석 → 16 성능 교차점 검증 → 독립 연구
+</code></pre>
+<p>화살표는 과제에 필요한 선행 결과를 가리킨다. 07에서 08로 넘어가기 전에 짧은 내적과 GEMV를 손으로 푼다. 16에서는 11, 13, 14에서 다룬 예제 또는 앞서 배운 기본 연산 중 하나를 고른다.</p>
+<h2>모든 단원에서 반복하는 방식</h2>
+<p>첫 화면에는 <strong>문제, 보존할 조건, 입력, 관측 가능한 지표</strong>만 둔다. 답을 적거나 연습 모드에서 건너뛴 뒤 아래 내용을 차례로 연다. 처음 적은 설명은 수정 기록과 분리한다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>순서</th>
+<th>활동</th>
+<th>남길 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>핵심 개념을 한 가지 제약과 연결한다.</td>
+<td>“타일이 커지면 무엇이 더 오래 살아 있어야 하는가?” 같은 질문</td>
+</tr>
+<tr>
+<td>2</td>
+<td>기호를 정의하고 식을 직접 유도한다.</td>
+<td>단위가 있는 손계산과 성립 조건</td>
+</tr>
+<tr>
+<td>3</td>
+<td>하드웨어 그림에 데이터를 배치한다.</td>
+<td>tensor → CTA → warp → lane, 또는 요청 → cache → DRAM 경로</td>
+</tr>
+<tr>
+<td>4</td>
+<td>입력 하나를 바꾸기 전에 변화 방향을 기록한다.</td>
+<td>A/B 설정, 예측과 반증 조건</td>
+</tr>
+<tr>
+<td>5</td>
+<td>대응하는 CUDA microbenchmark를 설계·실행한다.</td>
+<td>참조 결과, 오차, 빌드 설정, 변경한 변수</td>
+</tr>
+<tr>
+<td>6</td>
+<td>실제 GPU 프로파일을 대조한다.</td>
+<td>시간 분포, 출처가 붙은 카운터, 모델과 차이가 나는 이유. 자료가 없으면 미측정으로 둔다.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>조건을 바꾼 연습 문제를 풀고 해설과 비교한다.</td>
+<td>처음 놓친 가정과 수정한 유도</td>
+</tr>
+<tr>
+<td>8</td>
+<td>정답이 하나로 정해지지 않는 문제로 확장한다.</td>
+<td>경쟁 가설, 판별 실험, 가장 가까운 선행 연구</td>
+</tr>
+</tbody>
+</table></div>
+<p>각 연산에서 공통으로 작성할 분석표는 <strong>텐서 차원과 layout, FLOPs, 최소 접근량과 경계, arithmetic intensity, 의존성 DAG, 재사용, 병렬 축, 중간 텐서 크기, 생성부터 마지막 사용까지의 수명</strong>을 포함한다. peak live bytes와 모든 중간값의 크기 합을 구분한다. 입력·누산·출력 정밀도도 따로 적는다.</p>
+<h2>M1. 한 번의 메모리 접근과 한 번의 연산</h2>
+<p><a href="#REFERENCES">근거 N1–N9, T1–T2</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단원과 첫 문제</th>
+<th>유도와 시각화</th>
+<th>CUDA 실험과 관측</th>
+<th>산출물과 확장 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 · 같은 배열을 복사해도 요청 수가 달라질까?</td>
+<td><a href="#LAB_01">주소 배치 문제</a>에서 lane → byte 주소 → sector를 그린다. 유효 바이트와 warp별 요청량을 따로 센다.</td>
+<td>같은 구간을 두 방식으로 복사한다. GPU 실행과 CPU 제출, 동기화 시점을 표시하고 Events, NSYS, NCU에서 볼 수 있는 값을 구분한다.</td>
+<td>주소표와 시간축. 한 warp에서 계산한 sector 수만으로 DRAM bytes를 예측할 수 있는가?</td>
+</tr>
+<tr>
+<td>02 · 덧셈 수가 같으면 걸리는 시간도 같을까?</td>
+<td>vector add, 종속된 합, 트리 reduction, 내적의 의존성 그래프를 그린다. 유효 연산 수와 가장 긴 의존 경로를 구한다.</td>
+<td>정수 입력의 순차 합과 트리 합을 비교한다. 별도로 부동소수점 합산 순서에 따른 오차를 확인한다.</td>
+<td>연산 수·의존 길이·동기화 횟수 표. 병렬화가 손해인 크기는 어떻게 정할까?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>M2. GPU 실행 구조</h2>
+<p><a href="#REFERENCES">근거 N1–N6, T6–T7</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단원과 첫 문제</th>
+<th>유도와 시각화</th>
+<th>CUDA 실험과 관측</th>
+<th>산출물과 확장 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03 · block 하나가 더 들어갈 수 없는 이유는 무엇인가?</td>
+<td>GPC–TPC–SM–SMSP와 grid–thread block(CTA)–warp–thread를 겹쳐 그린다. CTA 단위 자원 예약, register file, shared memory와 warp slot별 상주 한도를 유도한다.</td>
+<td>동일 커널의 dynamic shared memory 예약량만 바꾼다. Occupancy API, NCU Launch Statistics, 이론·달성 occupancy를 구분한다.</td>
+<td>제한 자원 경계표. 마지막 wave가 희소할 때 SM 수 증가가 얼마나 유효한가?</td>
+</tr>
+<tr>
+<td>04 · 상주율 50%인데 왜 발행할 워프가 적은가?</td>
+<td>block 배치와 warp scheduler의 선택을 구분한다. scoreboard, active/eligible/issued, CUDA Core·Tensor Core·SFU·LSU 역할을 명령 DAG에 연결한다. register–shared/L1–L2–DRAM, 교체 및 read/write scheduling을 비교한다.</td>
+<td>종속 FMA와 독립 누산기, 연쇄 load와 독립 load를 비교한다. IPC 분모, issue, long scoreboard, 실제 SASS를 확인한다.</td>
+<td>cycle 표와 메모리 경로. 캐시 적중이 높아도 느릴 수 있는 조건을 제시하라.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>하드웨어를 읽는 기준</h3>
+<p>구조를 배울 때는 그 구조가 맡는 일, 그로 인해 생기는 제약, 관측 가능한 결과를 짝지어 살핀다. 아래 실험은 설명의 타당성을 점검하기 위한 제안이다. <a href="#REFERENCES">Ada 구조도와 자원 한도 N1–N3, 프로파일링 기준 N6, 메모리 정책 T7</a>을 함께 본다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>구조</th>
+<th>맡는 일과 제약</th>
+<th>판별 실험</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPC·TPC·SM</td>
+<td>여러 연산 자원을 계층적으로 묶는다. CUDA에서는 보통 grid와 CTA를 지정하며 개별 GPC나 TPC로의 배치를 보장할 수 없다.</td>
+<td>같은 일의 분할 수를 바꿔 장치 전체에 공급할 CTA가 충분한지 본다. 결과로 물리적인 배치 순서를 역추정하지 않는다.</td>
+</tr>
+<tr>
+<td>CTA와 SM</td>
+<td>한 CTA가 shared memory와 동기화 범위를 공유한다. 이 범위 전체에 필요한 자원이 한 SM에 들어가야 한다.</td>
+<td>block 크기를 고정하고 shared 예약량만 바꿔 상주 가능한 CTA 수가 변하는 지점을 찾는다.</td>
+</tr>
+<tr>
+<td>SMSP와 warp scheduler</td>
+<td>준비된 다른 warp에 발행 기회를 주어 대기를 가릴 수 있다. 한 warp가 준비돼도 다른 scheduler의 빈 슬롯을 임의로 채운다고 가정할 수 없다.</td>
+<td>같은 상주량에서 독립 명령 수를 바꿔 eligible과 issue를 비교한다.</td>
+</tr>
+<tr>
+<td>register file과 scoreboard</td>
+<td>중간값을 가까이 두고 결과가 준비될 때까지 소비 명령을 기다리게 한다. 동시 누산기를 늘리면 의존성이 줄어도 할당량과 spill이 늘 수 있다.</td>
+<td>독립 누산기 수별 SASS, register, 명시적 spill 증거와 시간을 함께 확인한다.</td>
+</tr>
+<tr>
+<td>CUDA Core·Tensor Core·SFU·LSU</td>
+<td>일반 산술, 행렬 연산, 특수 함수, 메모리 접근을 처리한다. 한 경로의 처리율이 높아도 다른 경로의 준비가 늦으면 전체 속도가 제한된다.</td>
+<td>GEMM 본체와 정규화·활성화 부분을 분리한다. SASS와 세부 pipe를 함께 보고 특정 카운터 하나를 한 기능 유닛과 동일시하지 않는다.</td>
+</tr>
+<tr>
+<td>Shared memory와 L1</td>
+<td>CTA가 직접 관리하는 재사용 공간과 하드웨어가 관리하는 캐시가 온칩 용량을 공유한다. 주소 배열과 carveout이 성능에 영향을 준다.</td>
+<td>padding을 바꾸는 실험과 shared 용량을 바꾸는 실험을 분리한다.</td>
+</tr>
+<tr>
+<td>L2와 DRAM controller</td>
+<td>SM들 사이의 재사용 기회와 외부 메모리 요청을 처리한다. 접근 순서, 대기열, 읽기·쓰기 혼합이 전송 효율을 바꿀 수 있다.</td>
+<td>같은 논리 바이트에서 working set, stride, 읽기·쓰기 비율을 각각 바꾼다. 주소 매핑과 교체 정책은 가상 모델의 민감도 분석에만 쓴다.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>M3. 분석 모델과 예측 오차</h2>
+<p><a href="#REFERENCES">근거 T1–T7</a> · <a href="#MODELS">모델 명세</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단원과 첫 문제</th>
+<th>유도와 시각화</th>
+<th>CUDA 실험과 관측</th>
+<th>산출물과 확장 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05 · 입력을 한 번씩만 읽는다는 가정은 가능한가?</td>
+<td>내적에서 GEMV, outer product, GEMM, batched GEMM으로 축을 늘려 공유 입력과 필수량을 센다. 유한 용량에서의 통신 하한과 계층별 Roofline을 유도한다.</td>
+<td>읽기·복사·FMA 및 GEMM을 분리해 대역폭과 연산 처리율을 보정한다. working set과 반복 순서를 바꾼다.</td>
+<td>이론 상한과 경험적 기준선이 있는 그래프. 같은 행렬을 여러 벡터에 곱하면 언제 재사용이 생기는가?</td>
+</tr>
+<tr>
+<td>06 · 워프를 더 넣으면 대기 시간이 가려지는가?</td>
+<td>work–span, critical path, ILP·TLP·MLP, Little’s law로 필요한 동시 요청 수를 계산한다. SM별 상주량, CTA wave와 tail을 덧붙인다.</td>
+<td>독립 load 수와 grid 크기를 별도 축으로 바꾼다. pointer chase와 streaming read의 latency·throughput을 대조한다.</td>
+<td>포화 예상점과 관측값. 워프 수를 늘려도 독립 요청 수가 늘지 않는 예를 설계하라.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>M4. 수학을 GPU에 배치하기</h2>
+<p><a href="#REFERENCES">근거 N1–N5, K1–K3</a> · <a href="#LAB_02">GEMM 통합 실습</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단원과 첫 문제</th>
+<th>유도와 시각화</th>
+<th>CUDA 실험과 관측</th>
+<th>산출물과 확장 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07 · 출력 타일을 키우면 어느 입력을 덜 읽는가?</td>
+<td>row/column 분할과 output/weight/input-stationary를 비교한다. CTA·warp·register tile, Tensor Core 조각과 lane 주소를 연결한다.</td>
+<td>두 GEMM tile과 transpose padding 대조군으로 coalescing, shared bank conflict, register 수, spill을 본다.</td>
+<td>재사용과 상주량 비교표. 문제가 작은 경우에도 큰 타일이 유리한가?</td>
+</tr>
+<tr>
+<td>08 · 출력 타일이 128개보다 적으면 K를 나눌 것인가?</td>
+<td>Split-K의 부분합 수, workspace 수명, cross-CTA reduction과 동기화 경로를 그린다. 다른 SM이 데이터를 소비할 가능성과 물리 전송을 구분한다.</td>
+<td>분할 없음, 2단계 reduction, atomic 누적을 비교한다. 초기화·두 번째 launch까지 시간과 수치 오차를 잰다.</td>
+<td>추가 병렬성과 비용의 교차점. 비결정적 합산 순서를 허용하지 않으면 선택이 어떻게 달라지는가?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>M5. 병목 검증과 최적화 선택</h2>
+<p><a href="#REFERENCES">근거 N4–N10, K1–K3, T5, P7</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단원과 첫 문제</th>
+<th>유도와 시각화</th>
+<th>CUDA 실험과 관측</th>
+<th>산출물과 확장 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09 · 어떤 실험이라면 DRAM 병목 주장을 철회할 것인가?</td>
+<td>Nsight Compute의 요청·sector·bytes, cache residency, kernel/application replay 경계를 그린다. PTX에서 예상한 접근이 SASS에 남아 있는지 확인한다.</td>
+<td>동일 working set 재사용과 순환 버퍼, 독립 요청 수, 산술량을 각각 바꾼다. replay와 일반 실행의 차이를 기록한다.</td>
+<td>반증표. bandwidth, latency, issue 제한이 각각 지지되는 관측을 구별하라.</td>
+</tr>
+<tr>
+<td>10 · reuse를 높인 대가로 어떤 자원을 잃는가?</td>
+<td>kernel fusion, occupancy-aware tiling, register/shared reuse, double buffering, asynchronous copy, software pipelining에 따른 live range를 그린다.</td>
+<td>CUDA 기준 구현에서 기법을 하나씩 켠다. 같은 연산의 Triton과 CUTLASS 결과를 정확도·SASS·spill·Tensor Core 처리율과 대조한다.</td>
+<td>ablation 표. fusion으로 생긴 spill이 이득을 상쇄하는 shape를 찾아라.</td>
+</tr>
+<tr>
+<td>11 · 짧은 커널의 비용은 어디서 생기는가?</td>
+<td>persistent kernel과 warp specialization의 역할 분배, Cooperative Groups의 동기화 범위, CUDA Graph의 반복 제출 경로를 구분한다.</td>
+<td>같은 반복 작업을 일반 launch와 graph replay로 비교한다. 별도로 persistent queue와 정적 배치를 대조한다.</td>
+<td>NSYS 타임라인과 Amdahl 상한. launch 수가 줄어도 전체 지연이 그대로인 경우를 설명하라.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>최적화 선택을 위한 판단표</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>관측에서 세운 가설</th>
+<th>먼저 바꿀 변수</th>
+<th>개선 기제와 대가</th>
+<th>해당 설명을 약화하는 관측</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>중간값 materialization 비용이 크다</td>
+<td>연산 경계를 합친다</td>
+<td>왕복 바이트 감소, live range 증가</td>
+<td>바이트가 줄어도 시간은 일정하며 spill이 늘어난다.</td>
+</tr>
+<tr>
+<td>데이터 도착을 기다린다</td>
+<td>stage 수나 독립 load 수를 바꾼다</td>
+<td>copy와 연산 중첩, shared 사용 증가</td>
+<td>issue 공백이 그대로이거나 이미 처리율이 포화됐다.</td>
+</tr>
+<tr>
+<td>병렬 작업 수가 부족하다</td>
+<td>출력 분할 또는 Split-K를 바꾼다</td>
+<td>CTA 증가, reduction과 launch 추가</td>
+<td>본체의 이득보다 합산 비용이 크다.</td>
+</tr>
+<tr>
+<td>커널 간 제출 공백이 크다</td>
+<td>같은 DAG를 graph로 반복 제출한다</td>
+<td>CPU 제출 부담 감소, 준비 비용 발생</td>
+<td>반복 구간에 공백이 없고 전체 시간이 변하지 않는다.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>M6. 연산의 의미를 보존하며 실행 순서 바꾸기</h2>
+<p><a href="#REFERENCES">근거 A2–A3, N4, K1–K3</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단원과 첫 문제</th>
+<th>유도와 시각화</th>
+<th>CUDA 실험과 관측</th>
+<th>산출물과 확장 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 · 한 행의 통계량을 구하려면 입력을 몇 번 읽어야 할까?</td>
+<td>합·최댓값 reduction, LayerNorm, stable·online softmax의 통계를 유도한다. 분모만 구할 때와 정규화된 출력을 모두 남길 때의 저장량을 나눈다.</td>
+<td>행 길이와 타일을 바꾸며 통계량을 부분별로 병합한다. 극단값, 끝 타일과 peak memory를 확인한다.</td>
+<td>결합식과 수치 오차표. 한 행이 온칩 용량을 넘으면 어떤 값을 다시 읽어야 하는가?</td>
+</tr>
+<tr>
+<td>13 · backward에 꼭 남겨야 하는 값은 무엇인가?</td>
+<td>Y=XW에서 dX, dW를 적고 reduction 축을 찾는다. gradient 생성과 weight update를 분리한다. 저장·재계산에 따른 tensor lifetime을 그린다.</td>
+<td>activation 저장과 재계산을 비교한다. 참조 gradient와 대조하고 추가 FLOPs, 저장량, 실제 시간을 기록한다.</td>
+<td>forward–backward 생존 구간표. optimizer state를 포함하면 결론이 바뀌는가?</td>
+</tr>
+<tr>
+<td>14 · 전치한 행렬을 미리 저장할 것인가?</td>
+<td>Y=XᵀB에서 전치 버퍼를 만드는 방식과 주소 계산을 바꾸는 방식의 읽기·쓰기, 재사용과 중간값 수명을 비교한다.</td>
+<td>X가 고정된 상태로 B만 바꿔 반복한다. 전치 비용을 포함한 시간과 GEMM만의 시간을 따로 측정한다.</td>
+<td>손익분기점. 재사용 횟수와 stride가 달라지면 어떤 구현을 선택할까?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>M7. 논문 분석과 예측 검증</h2>
+<p><a href="#REFERENCES">근거 T1–T7, P7</a> · <a href="#OPTIONAL">추가 사례</a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>단원과 첫 문제</th>
+<th>유도와 시각화</th>
+<th>CUDA 실험과 관측</th>
+<th>산출물과 확장 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 · 기존 연구의 설명으로 내 관측을 예측할 수 있는가?</td>
+<td>Roofline과 계층별 Roofline 논문을 같은 커널에 적용한다. 각 논문에서 계산한 바이트의 경계를 확인한다.</td>
+<td>동일한 연산을 여러 working set 크기로 실행해 두 모델의 예측과 계층별 관측을 비교한다.</td>
+<td>아래 순서로 쓴 논문 분석과 재현 보고서. 추가 계층을 고려해도 설명되지 않는 오차는 무엇인가?</td>
+</tr>
+<tr>
+<td>16 · 두 구현의 성능 순위가 어디서 바뀔까?</td>
+<td>순차 합과 트리 합, split-K 유무, 전치 버퍼 유무 중 한 쌍을 고른다. 고정 비용과 입력 크기에 따라 변하는 비용을 나눈다.</td>
+<td>일부 크기로 모델을 보정하고 남겨 둔 크기에서 순위와 시간 오차를 검증한다.</td>
+<td>예측과 관측의 차이를 설명한다. 교차점이 없으면 어떤 가정을 다시 살펴야 할까?</td>
+</tr>
+</tbody>
+</table></div>
+<h3>논문 한 편을 읽는 순서</h3>
+<p>① 기존 수식과 출력 계약 → ② 기준 구현과 한계 → ③ 하드웨어 문제 → ④ 문제를 드러낸 분석 → ⑤ 수학적 근거와 성립 조건 → ⑥ 매핑·dataflow → ⑦ 핵심 변경과 비용 → ⑧ 성능 평가·대조군·빠진 실험 → ⑨ 선행 방법과의 차이 → ⑩ 다른 연산으로 옮겨 볼 방법. 각 항목에 원문 절·그림 번호를 남기고 저자 주장, 내 해석, 새 검증 제안을 구분한다.</p>
+<p><a href="#REFERENCES">기본 논문 두 편과 원문 링크</a>에서 T1과 T2를 읽는다. 같은 GPU에서 같은 연산을 측정하되 한 분석에서는 DRAM 경계만 보고 다른 분석에서는 L2를 추가한다. 같은 결과를 놓고 설명이 어떻게 달라지는지 기록한다.</p>
+<h2>독립 연구 · 처음 보는 연산이나 입력 조건</h2>
+<p>배열 전치, reduction, 내적, GEMV, GEMM 또는 이들을 조합한 연산을 고른다. 예를 들어 긴 행 몇 개를 더할 때 CTA 하나가 한 행을 맡는 방식과 여러 CTA가 한 행을 나누는 방식을 비교한다. 행 길이와 행 수 중 어느 변수가 결론을 바꾸는지 검증한다. 직접 선택한 논문의 연산으로 같은 과정을 반복해도 된다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>평가 축</th>
+<th>스스로 점검할 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>의미 보존과 유도</td>
+<td>입력부터 출력까지 shape, mask, 정밀도, 갱신 순서가 일치하는가? 중간 상태까지 검증했는가?</td>
+</tr>
+<tr>
+<td>비용과 예측</td>
+<td>최소량·구현 요청량·실측량을 경계별로 나눴는가? 측정 전에 예상한 교차점이 남아 있는가?</td>
+</tr>
+<tr>
+<td>인과관계</td>
+<td>가설을 기각할 관측을 미리 썼는가? 한 변수를 바꿀 때 따라 바뀐 자원을 보고했는가?</td>
+</tr>
+<tr>
+<td>신규성과 실용성</td>
+<td>가장 가까운 논문·공개 구현·강한 라이브러리 기준선과 비교했는가? shape별 튜닝 이득과 구조적 개선을 분리했는가?</td>
+</tr>
+<tr>
+<td>재현성과 한계</td>
+<td>원자료와 실패 사례를 추적할 수 있는가? 새 shape에서 예측을 다시 시험하고 전체 지연의 개선 범위를 제시했는가?</td>
+</tr>
+</tbody>
+</table></div>
+<p>최종 제출물은 두 쪽 이내 연구 제안서와 재현 묶음을 권한다. 결론은 <strong>계속 연구, 가설 수정, 중단</strong> 중에서 선택한다. 예를 들어 저장량은 줄었으나 응용의 임계 경로가 바뀌지 않았다는 음성 결과도 근거가 충분하면 완결된 분석이다.</p>
+</article><article id="MODELS" hidden><a href="#library">← 자료실</a><h1>다섯 모델의 수학적 정의와 검증 범위</h1>
+<p><a href="#LAB_01">예제 계산</a> · <a href="#REFERENCES">근거 자료</a></p>
+<p>입력에는 값, 단위, 출처와 모델 버전을 붙인다. 바이트 단위는 B, KiB와 MiB는 2의 거듭제곱, 대역폭은 B/s로 통일한다. FMA는 관례상 2 FLOPs로 센다. 유용한 수학 연산과 padding·재계산·부분합 병합을 포함한 실행 작업량을 나란히 적는다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>표기</th>
+<th>무엇을 말할 수 있는가</th>
+<th>대표적인 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>명세</td>
+<td>출처가 보장하거나 문서화한 제약</td>
+<td>특정 compute capability의 상주 warp 한도</td>
+</tr>
+<tr>
+<td>분석</td>
+<td>주어진 가정 아래 계산한 값, 조건부 하한·상한, 근사치</td>
+<td>텐서 원소 수, 이상적인 resident CTA 수, Roofline 상한</td>
+</tr>
+<tr>
+<td>모의실험</td>
+<td>명시한 규칙으로 생성한 궤적</td>
+<td>cycle별 warp 선택과 가상 cache hit</td>
+</tr>
+<tr>
+<td>실측</td>
+<td>실제 실행에서 얻은 값과 그 집계</td>
+<td>별도 실행의 CUDA Events 시간, NCU의 DRAM read bytes</td>
+</tr>
+<tr>
+<td>실측 기반 계산</td>
+<td>측정치와 수식을 결합한 값</td>
+<td>유용한 FLOPs를 Events 시간으로 나눈 처리율</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처가 다른 두 값을 결합하면 두 입력과 적용 조건을 남긴다. API로 계산한 이론 상주 한도와 실행 중 관측한 상주율도 구분한다.</p>
+<h2>기초 연산에서 공통으로 쓰는 계산</h2>
+<ul>
+<li><strong>배열 복사</strong>에서 원소 수 n, 원소 크기 s B이면 유효 바이트는 2ns다. 데이터에 대한 FLOPs는 0이다. 실행 시간 t에서 유효 대역폭 2ns/t를 비교한다. FLOP/s 기반 Roofline은 생략한다.</li>
+<li><strong>주소 배치</strong>는 각 warp의 메모리 명령별로 활성 lane이 접근한 모든 바이트 주소 a에 대해 서로 다른 floor(a/32)의 개수를 센다. 여러 warp를 더한 수와 전체 합집합의 크기를 나눠 표시한다. <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#coalesced-access-to-global-memory">NVIDIA의 coalescing 기준</a>을 적용하며, 캐시 통과 후의 전송량은 별도로 구한다.</li>
+<li><strong>원소별 벡터 덧셈</strong>은 독립적인 같은 크기의 두 입력과 출력 하나에서 F=n, 유효 바이트 3ns다. 주소 연산과 실제 발행 명령 수는 별도다.</li>
+<li><strong>합 reduction</strong>에서 n≥1인 입력을 두 값씩 결합하면 덧셈은 n−1회다. 첫 원소로 시작하는 직렬 합의 의존 깊이는 n−1, 균형 트리의 깊이는 ceil(log₂ n)이다. 이상적인 입력·출력은 (n+1)s B다. 여러 CTA로 나눠 부분합을 저장하면 중간 전송과 동기화가 추가된다.</li>
+</ul>
+<p><a href="#LAB_01">배열 복사 실습</a>의 인덱스 두 종류가 0…255를 한 번씩 방문하는지 확인한다. reduction은 n=1, 31, 32, 33에서 홀수로 남은 값을 다음 단계로 전달하는지 확인한다.</p>
+<h2>1. Resource Allocation · 무엇이 상주를 제한하는가?</h2>
+<p>근거는 <a href="https://docs.nvidia.com/cuda/ada-tuning-guide/index.html">Ada Tuning Guide §1.4</a>, <a href="https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=29">RTX 4090 사양표 Appendix A</a>, <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html">CUDA 한도표</a>다.</p>
+<p><strong>입력</strong>은 아키텍처, SM 수 S, grid의 CTA 수 G, CTA당 thread 수 T, thread당 32-bit register 수 r, 정적·동적 shared memory, carveout과 선택적 할당 단위다. 일반적인 비클러스터 단일 커널을 가정한다. RTX 4090 프리셋은 CC 8.9, S=128, warp 폭 32, SM당 1,536 threads, 48 warps, 24 CTAs, 65,536 registers, 최대 shared 100 KiB다. 전체 AD102의 자원을 제품에 그대로 대입하지 않는다.</p>
+<ol>
+<li>CTA당 warp 수는 <code>w = ceil(T/32)</code>다. 마지막 warp에서 일부 lane이 비어도 warp 슬롯 하나를 쓴다.</li>
+<li><code>R₀ = 32wr</code>, <code>D₀ = static + dynamic + reserved</code>로 근사한다. Ada에서는 CTA마다 1 KiB가 예약된다. 개별 할당 규칙을 아는 경우에만 해당 단위로 올림해 R, D를 구한다. 실제 할당량을 입력한 경우 예약분과 올림을 두 번 적용하지 않는다. 미상인 규칙은 단순 합산으로 표시한다.</li>
+<li>선택한 SM당 shared 용량을 H라 하면 아래 제약별 한도를 계산한다. 0을 쓰는 자원 항은 제외한다. 전체 register 수만 계산한 근사는 SMSP별 단편화와 기타 할당 제약을 놓칠 수 있다.</li>
+</ol>
+<pre><code class="language-text">c = min(24, floor(1536/T), floor(48/w), floor(65536/R), floor(H/D))
+occupancy_cap = c × w / 48
+capacity = S × c
+waves_equivalent = G / capacity
+waves_discrete = ceil(G / capacity)
+last_fill = (G − (waves_discrete − 1) × capacity) / capacity
+unused_slot_fraction = 1 − G / (waves_discrete × capacity)
+</code></pre>
+<p>최솟값을 만드는 제약을 <strong>모두</strong> 보여 준다. 총량 기준의 제약과 실제 측정된 제한 사유는 별도 필드다. G와 T는 양의 정수여야 한다. block/thread 한도, 255 registers/thread, 사용자 shared 99 KiB/CTA와 정적 48 KiB 제한을 검사한다. 48 KiB 초과에는 동적 할당 및 필요한 opt-in을 안내한다. c=0이면 wave와 occupancy 예측 대신 불가능한 조건을 보인다. 가상 장치는 위 상수를 해당 사양으로 치환한다.</p>
+<p><strong>화면</strong>에는 제약별 CTA 막대, grid가 채우는 슬롯, 마지막 wave의 빈칸을 그린다. 동일 실행 시간의 CTA가 묶여 실행되는 모형이다. 실제 CTA는 완료 시점에 따라 보충될 수 있으므로 빈칸 비율을 지연 손실률로 환산하지 않는다. SM 하나에서 <code>cw</code>개 warp를 4 SMSP에 순환 배분하는 그림은 가상 배치다. 부분 wave에서는 사용자가 선택한 SM에 들어간 CTA 수를 먼저 명시한다.</p>
+<p><strong>검증</strong>은 T=31/32/33, G=capacity−1/동일/+1, 한도 동률, 잘못된 opt-in, 과다 할당부터 시작한다. 같은 바이너리·block·동적 shared 조건의 <a href="https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__OCCUPANCY.html">CUDA Occupancy API</a>와 NCU Launch Statistics를 대조한다. 차이가 나면 ptxas, 실제 할당, carveout과 기타 제한을 순서대로 확인하고 오차를 보존한다.</p>
+<h2>2. Warp Scheduler · 상주 중인 워프가 왜 기다리는가?</h2>
+<p><a href="https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html">NCU SchedulerStats</a>의 active, eligible, issued 구분을 따른다. <strong>교육용 이산시간 모델</strong>의 기본 단위는 SMSP 하나다. 입력은 warp별 명령열, source/destination, pipeline, latency L≥1, initiation interval I≥1, 독립 요청 한도와 초기 warp 수다. 단일 issue와 round-robin을 기본 규칙으로 삼는다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>cycle t의 순서</th>
+<th>상태 변화</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>완료 반영</td>
+<td>ready time이 t인 값과 메모리 요청을 완료한다. 마지막 명령까지 완료된 warp를 종료한다.</td>
+</tr>
+<tr>
+<td>검사</td>
+<td>상주 중인 active warp 중 다음 명령이 있고 모든 source가 준비된 것을 고른다. 미완료 destination 충돌, barrier 대기, 해당 pipe 수용 불가, 요청 한도 초과를 제외한 집합을 eligible로 둔다.</td>
+</tr>
+<tr>
+<td>선택</td>
+<td>eligible에서 하나를 발행한다. 나머지는 eligible이지만 선택되지 않은 상태로 남는다. 공집합이면 빈 issue 슬롯을 센다.</td>
+</tr>
+<tr>
+<td>갱신</td>
+<td>결과 준비 시점을 t+L, 해당 pipe의 다음 수용 시점을 t+I로 갱신한다. 다음 명령으로 이동한다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>대기 원인을 load 결과 의존, 산술 의존, pipeline 수용 대기, 동기화, 마지막 결과 대기로 구분한다. 원인이 겹칠 때는 모두 기록하고 타임라인의 대표 사유 우선순위를 명시한다. 한 CTA의 barrier를 다룰 때에는 참여 warp 전체를 함께 모의한다. 일부 warp만 넣은 trace는 barrier를 지원하지 않는다.</p>
+<p><strong>검증</strong>은 cycle마다 <code>issued ⊆ eligible ⊆ active</code>와 pipe 간격을 검사한다. L=4, I=1인 종속 연산 두 개는 한 warp에서 t=0,4에 발행된다. 같은 열을 네 warp가 가지면 t=0…7에 연속 발행할 수 있다. 지연과 처리율을 분리하는 예다. 실제 발행 정책, 세부 scoreboard, dual issue, 캐시 지연 분포를 복원하지 않는다. 실측은 독립 chain 수에 따른 방향성만 비교하며 모의 cycle을 ns로 변환하지 않는다.</p>
+<h2>3. Matrix Dataflow · 어느 축의 재사용을 얻고 무엇을 더 저장하는가?</h2>
+<p><a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/">Matrix Multiplication Background</a>와 <a href="https://docs.nvidia.com/cutlass/latest/media/docs/cpp/efficient_gemm.html">CUTLASS Efficient GEMM</a>을 참고한다. 입력은 A[M,K], B[K,N], 출력 C[M,N], 원소별 바이트 sA, sB, sC, 누산 sP, CTA 타일 m,n,k, warp·thread 타일, stage 수 p, K 분할 수 q와 배치 방식이다. 기본은 C=AB다.</p>
+<pre><code class="language-text">u = ceil(M/m), v = ceil(N/n), z = ceil(K/k)
+useful_MAC = M N K
+grid_main = u v q                   (output-stationary, tile당 q개 CTA)
+Q_A = sA M K v                      (각 CTA가 필요한 A 조각을 한 번 읽음)
+Q_B = sB K N u                      (각 CTA가 필요한 B 조각을 한 번 읽음)
+Q_out = sC M N                      (기존 C를 읽지 않음)
+D_stage = p (sA m k + sB k n) + padding + scratch
+R_acc_avg = m n sP / (4 T)          (누산값만 센 thread당 32-bit word 평균)
+</code></pre>
+<p>q개 CTA가 K를 겹치지 않게 나누며, 끝 타일은 유효한 원소만 요청하는 경우다. 유효한 A 한 원소당 평균 MAC 수는 CTA 요청 기준 <code>N/v</code>, B는 <code>M/u</code>다. padded MMA의 실제 산술 슬롯과 mask로 제외한 원소는 따로 센다. R_acc_avg는 균등 분배 기준으로, 주소·operand fragment·pipeline 상태를 포함하는 컴파일러의 register 수와 구별한다.</p>
+<p><strong>배치 비교</strong>는 아래처럼 어떤 타일이 어느 실행 단위에서 살아 있는지 먼저 정한다. CTA가 여러 출력 타일을 묶어 처리하면 grid도 다시 센다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>방식</th>
+<th>CTA 하나의 실행 순서</th>
+<th>바뀌는 비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output-stationary</td>
+<td>한 C 타일을 유지하고 K 타일을 순회한다.</td>
+<td>K 방향 중간 저장이 사라진다. A는 v회, B는 u회 요청한다.</td>
+</tr>
+<tr>
+<td>Weight-stationary 예시</td>
+<td>같은 열에서 최대 g개 행 타일을 묶고 각 K 단계의 B를 고정해 A들을 순회한다.</td>
+<td>q=1일 때 B 요청량은 sB·K·N·ceil(u/g), grid는 ceil(u/g)·v다. g개 C 부분합을 보관하거나 내보내야 한다.</td>
+</tr>
+<tr>
+<td>Input-stationary 예시</td>
+<td>같은 행에서 최대 h개 열 타일을 묶고 각 K 단계의 A를 고정해 B들을 순회한다.</td>
+<td>q=1일 때 A 요청량은 sA·M·K·ceil(v/h), grid는 u·ceil(v/h)다. h개 C 부분합 비용을 센다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>위 그룹화는 CTA 내부에서 묶은 부분합 전부를 유지할 때의 식이다. 데이터가 넘치면 해당 매핑을 불가능으로 두거나 저장·재읽기를 명시한 별도 경로를 쓴다. row/column 우선으로 <strong>순서만</strong> 바꾸면 논리 요청량은 같다. 실제 SM 선택은 보장할 수 없으므로 SM별 그림은 지정한 가상 배치 규칙에 따른다.</p>
+<p><strong>Split-K</strong>는 1≤q≤z에서 먼저 다룬다. q&gt;1인 2단계 방식은 qMN개 부분합을 workspace에 쓰고 다시 읽는다. 추가 논리 이동량은 <code>2qMN sP</code>, 병합은 <code>(q−1)MN</code> 덧셈이다. 최종 C 쓰기는 한 번만 센다. 수학적으로 필요한 덧셈과 0으로 시작하는 FMA 관례에 따른 실행량을 구분한다. 소비 CTA가 다른 SM에 할당된 부분합의 논리 바이트를 별도 표시한다. 이를 SM 간 물리 링크 트래픽으로 해석하지 않는다. atomic 방식은 별도 초기화·경합 모델이 필요하다.</p>
+<p><strong>검증</strong>은 작은 비정방·꼬리 행렬을 원소 단위로 열거해 각 (i,j,k)가 정확히 한 번 기여하는지 확인한다. g=h=q=1의 기준식, q&gt;1의 부분합 수, 배치 순서만 바꾼 경우의 총량 불변을 확인한다.</p>
+<h2>4. Analytical Performance · 어느 가정에서 나온 상한인가?</h2>
+<p><a href="#REFERENCES">Roofline과 계층별 확장, 통신 하한의 출처 T1–T6, T8</a>을 참조한다. shape·batch·layout·dtype·상태 보존 조건과 GPU별 연산 경로, peak 또는 경험적 처리율 P, 경계별 대역폭 Bᵢ를 받는다. 장치 전체와 SM 단위 수치를 섞지 않는다.</p>
+<ol>
+<li><strong>작업과 수명</strong>을 계산한다. dense GEMM은 F=2MNK다. GEMV는 N=1로 볼 수 있다. 독립 batch 수만큼 작업을 곱하되 공유하는 입력의 고유 크기는 한 번만 센다. 겹쳐 살아 있는 tensor들의 크기 합의 최댓값과 타일별 register·shared 수요를 따로 보여 준다.</li>
+<li><strong>필수량</strong>을 계산한다. 입력이 모두 경계 밖에 있고 결과를 밖에 남기는 C=AB의 경우 <code>Q_comp = sA MK + sB KN + sC MN</code>이다. 기존 C를 더하면 읽기 한 번을 추가한다. preloaded weight, fusion, 출력 생략은 경계 조건부터 바꾼다.</li>
+<li><strong>용량에 따른 하한</strong>을 검토한다. 고전적인 조밀 정방 행렬곱, 충분히 큰 n, 두 계층, 빠른 메모리 Z words, 통상적인 곱셈과 재계산 제약 아래 통신량은 Ω(n³/√Z) words다. 필수 입출력도 Ω(n²)다. 상수를 모르는 점근식을 정확한 바이트로 출력하지 않는다. 일반 shape나 attention에는 적용 가능한 정리와 조건을 별도로 확인한다. 근거가 없으면 필수량만 표시한다.</li>
+<li><strong>매핑 요청량과 계층별 이동량</strong>을 구분한다. 3절의 Q는 CTA가 요청한 피연산자 크기다. Qᵢ는 같은 경계를 지나는 것으로 모델링하거나 측정한 바이트다. DRAM, L2, shared에 하나의 Q를 복사하지 않는다.</li>
+<li><strong>시간과 처리율</strong>을 같은 작업 기준으로 계산한다.</li>
+</ol>
+<pre><code class="language-text">AIᵢ = F / Qᵢ                         [FLOP/B]
+t_compute = F / P                    [s]
+t_io,i = Qᵢ / Bᵢ                     [s]
+t_floor = max(t_compute, maxᵢ t_io,i)
+P_roof = min(P, minᵢ Bᵢ AIᵢ)          [FLOP/s]
+</code></pre>
+<p>peak와 필수량으로 구한 낙관적 하한, 모델 바이트로 구한 조건부 예측, 보정한 경험적 기준선을 구분한다. 경험적 대역폭은 물리적 상한을 보장하지 않는다. 지연, 직렬 의존, 동기화와 부족한 병렬성이 빠져 있으므로 가장 긴 항은 검증할 병목 후보로 표시한다. 계층별 시간의 단순 합을 실제 시간으로 쓰지 않는다. 입력이 없는 계층은 제외하고 누락을 알린다.</p>
+<p><strong>보조 모델</strong></p>
+<ul>
+<li>동일 비용 작업량 W, 병렬 처리자 수 p, 의존성 경로 길이 D이면 <code>T ≥ max(W/p, D)</code>다. 단위는 동일한 시간 단위로 맞춘다. SM 수를 그대로 p에 넣으려면 작업 단위가 SM 하나를 점유한다는 근거가 필요하다.</li>
+<li>평균 요청 크기 a B, 목표 처리율 B B/s, 평균 체류 시간 L s이면 정상 상태에 필요한 평균 outstanding 수는 <code>BL/a</code>다. 같은 경계에서 큐 대기를 포함해 잰다. warp 수와 동시 요청 수는 일대일이 아니다.</li>
+<li>고정 작업의 직렬 시간 중 비중 f를 s배 가속하고 기준 시간 대비 추가 비용 δ가 있으면 <code>S = 1 / (1−f + f/s + δ)</code>다. 중첩된 kernel duration의 합으로 f를 구하지 않는다. 임계 경로가 바뀌면 전체 타임라인을 다시 측정한다.</li>
+</ul>
+<p><strong>검증</strong>은 N=1, 공유 가중치 batch, beta=0과 비영, ridge point <code>AI=P/B</code>, 단위 변환, s=1·δ=0, 대역폭 0과 알 수 없는 입력으로 한다. 예측을 보정한 shape와 성능을 평가할 shape는 분리한다.</p>
+<h2>5. Memory Hierarchy · 주소 순서가 어떤 전송을 만드는가?</h2>
+<p><strong>후속 단계</strong>다. <a href="#REFERENCES">메모리 정책 참고 T7</a>의 일반적인 set-associative 모델을 사용한다. 기본 입력은 단일 요청자의 순서가 정해진 (주소, 길이, 읽기/쓰기) trace다. 연속, stride, transpose, gather, 순환 버퍼를 생성하거나 직접 입력한다. 주소를 line 단위로 쪼개고 접근 폭, 활성 lane, 정렬에서 생긴 요청과 유효 바이트를 구분한다.</p>
+<ul>
+<li>각 계층 i의 용량 Cᵢ, 공통 line 크기 b, ways aᵢ로 <code>setsᵢ=Cᵢ/(b aᵢ)</code>를 정한다. 양의 정수만 허용한다. <code>line=floor(addr/b)</code>, <code>set=line mod setsᵢ</code>, <code>tag=floor(line/setsᵢ)</code>다.</li>
+<li>초기 정책은 비어 있는 L1·L2, LRU, write-back, write-allocate, non-inclusive다. L1 miss는 L2로 line을 요청하고 L2 miss는 DRAM에서 채운다. 부분 쓰기 miss도 전체 line을 채운다. 교체로 발생한 dirty line은 다음 계층에 한 번 쓴다. 전체 line writeback은 하위 miss 시 별도 읽기 없이 할당한다. 동시에 일어나는 일은 dirty victim 처리 후 fill 순서로 정한다.</li>
+<li>demand hit/miss와 writeback을 별도 집계한다. 계층별 hit rate의 분모는 그 계층에 도달한 demand 요청이다. 분모가 0이면 미정이다. DRAM read bytes는 fill 수×b, write bytes는 DRAM으로 나간 dirty line 수×b다. 종료 시 L1부터 L2까지 강제로 비우는 경우와 남겨 둔 경우를 나눈다.</li>
+<li>결과는 set별 시간축, 재사용 거리, dirty eviction과 경계별 read/write 막대로 그린다. 직렬 모드에서 각 실제 방문의 조회 지연과 각 링크의 전송 시간 bytes/B를 한 번씩 더한다. 이 합으로 얻은 평균 접근 지연과 유효 대역폭은 설정한 직렬 모형에서만 유효하다. DRAM 실험은 고정 지연부터 시작해 bank·row와 읽기·쓰기 전환 비용의 영향을 정책별로 비교한다.</li>
+</ul>
+<p><strong>검증 예제</strong>로 L1과 L2가 각각 한 line이고 서로 다른 line X,Y를 쓴다. <code>read X → write X → read Y</code>이면 L1 demand miss 2회, hit 1회다. dirty X가 L2로 내려간 뒤 Y가 X를 밀어낸다. DRAM은 두 line을 읽고 한 line을 쓴다. 모든 계층에서 dirty 데이터의 행방을 추적한다.</p>
+<p>실제 Ada의 sector 처리, replacement, 주소 hash, 동시 miss 병합, 압축, coherence, DRAM controller 정책을 재현하지 않는다. 실측과 비교할 때는 요청 단위와 초기 상태가 다른지부터 확인한다.</p>
+</article><article id="OPTIONAL" hidden><a href="#library">← 자료실</a><h1>선택 사례 · 공통 연산을 실제 연구에 적용하기</h1>
+<p><a href="#CURRICULUM">공통 과정</a> · <a href="#REFERENCES">원문 목록</a></p>
+<p>아래 사례는 관심 분야에 맞춰 고르는 확장 과제다. 공통 과정의 실습과 독립 연구는 이 문서를 읽지 않아도 진행할 수 있다.</p>
+<h2>먼저 배운 원리로 사례 고르기</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>익힌 원리</th>
+<th>선택 과제</th>
+<th>시작할 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reduction과 정규화</td>
+<td>Attention</td>
+<td>행별 최댓값, 분모, 가중합을 함께 갱신하면 전체 score를 저장하지 않고도 같은 출력을 얻을 수 있는가?</td>
+</tr>
+<tr>
+<td>메모리 배치와 부하 분배</td>
+<td>가변 길이 추론</td>
+<td>토큰 수가 같을 때 요청별 길이 차이가 CTA 작업량 분포에 어떻게 나타나는가?</td>
+</tr>
+<tr>
+<td>외적·역전파·상태 수명</td>
+<td>TTT-Linear와 TTT-MLP</td>
+<td>online과 mini-batch의 gradient 평가점을 구별하고, 동일한 갱신 규칙에서 primal과 dual의 토큰별 출력과 최종 상태를 비교한다.</td>
+</tr>
+<tr>
+<td>반복 실행과 임계 경로</td>
+<td>Diffusion, flow matching, VLA, world model</td>
+<td>상태 전이의 순차 의존성과 step 간 재사용 가능한 조건 정보를 어떻게 구별할까?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>논문별 판별 실험</h2>
+<p><a href="#CURRICULUM">공통 과정의 논문 분석 순서</a>를 따라 관측 사실, 저자 해석과 추가로 제안하는 실험을 구분한다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>원문</th>
+<th>읽을 때 추적할 변화</th>
+<th>학습자가 추가로 설계할 대조 실험</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a></td>
+<td>score 저장과 online 재정규화, backward 재계산</td>
+<td>같은 mask·dtype에서 시퀀스 길이를 바꾸며 임시 저장량과 DRAM bytes를 따로 잰다.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2307.08691">FlashAttention-2</a></td>
+<td>비행렬 연산량, CTA·warp 간 작업 분배</td>
+<td>head 수를 줄여도 시퀀스 분할로 병렬성이 회복되는지 본다.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3</a></td>
+<td>Hopper의 비동기 실행, warp specialization, 저정밀도</td>
+<td>copy와 계산 중첩 원리만 Ada에서 시험한다. Hopper 전용 TMA·WGMMA 재현은 별도 장치가 필요하다.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2309.06180">PagedAttention</a></td>
+<td>KV cache 배치와 낭비 감소, 요청 처리량</td>
+<td>동시 요청 수 고정 실험과 메모리 한도 고정 실험을 나눠 kernel latency와 serving throughput을 구별한다.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2501.01005">FlashInfer</a></td>
+<td>서로 다른 길이의 요청에 대한 부하 분배와 실행 계획</td>
+<td>총 토큰 수를 고정하고 길이 분포만 바꾼다. 계획 수립 비용과 반복 실행 시간을 모두 센다.</td>
+</tr>
+<tr>
+<td><a href="https://proceedings.mlr.press/v267/sun25h.html">TTT 논문</a>과 <a href="https://github.com/test-time-training/ttt-lm-kernels">공개 커널</a></td>
+<td>mini-batch 내부의 중간 가중치와 dual form의 추가 연산</td>
+<td>같은 mini-batch에서 두 표현을 비교한다. b 자체를 바꿔 학습 규칙까지 변하는 실험을 분리한다.</td>
+</tr>
+<tr>
+<td><a href="https://fotstrt.github.io/files/2025-utilgpu.pdf">Understanding GPU Resource Interference One Level Deeper</a></td>
+<td>동시 실행에서 자원별 민감도를 분리하는 방법</td>
+<td>단독 실행을 기준으로 경쟁 부하의 종류와 세기를 바꾸고 실제 중첩 구간을 확인한다.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>선택 과제 · 생성 모델과 제어</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>첫 문제</th>
+<th>유도와 시각화</th>
+<th>CUDA 실험과 관측</th>
+<th>산출물과 확장 문제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical AI에서 한 제어 주기의 임계 경로는 어디인가?</td>
+<td>diffusion의 denoising과 flow matching의 학습 목적·추론 적분을 구분한다. VLA의 관측·조건·행동 축과 world model의 상태·rollout 축을 그린다.</td>
+<td>고정한 step 수, shape와 조건에서 반복 GEMM·attention 부분 경로를 재현한다. 조건 재사용과 launch 묶음을 각각 시험한다.</td>
+<td>전체 모델과 대리 커널의 측정 범위를 적는다. 알고리즘과 step 수를 유지할 때 무엇을 재배치할 수 있는가?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>전이 문제 · fast weight를 128개 SM에 어떻게 나눌까?</h2>
+<p>행 벡터를 쌓아 만든 K,E ∈ ℝ^{b×d}와 W ∈ ℝ^{d×d}가 있다. K,E는 FP16이고 W의 입력과 출력은 FP32다. E에는 이미 학습률과 부호가 반영돼 있다. 이번에는 <strong>W′ = W + KᵀE만</strong> 계산한다. 각 토큰의 출력과 E를 생성하는 과정은 제외한다.</p>
+<ol>
+<li>W, K, E가 모두 바깥 메모리에 있고 W′를 그곳에 돌려줄 때의 최소 입출력을 유도하라. W가 내부에 계속 남아 있는 경우와 비교하라.</li>
+<li>d=128, b=16이다. 상태 하나를 CTA 하나가 shared memory에 통째로 유지한다면 몇 CTA가 한 SM에 들어가는가? 장치 전체에는 충분한 일이 있는가?</li>
+<li>출력 타일 16×16, 16×8과 16×16에 b축 2분할을 더한 경우를 비교하라. 외부에서 동시에 처리할 독립 head와 sequence가 많아지면 어떤 결론이 달라지는가?</li>
+</ol>
+<details>
+<summary>해설 · 상태 수명과 분할 비용</summary>
+<pre><code class="language-text">Q_comp = 2 × 4d² + 2 × 2bd = 8d² + 4bd B = 136 KiB
+F = 2bd² = 524,288 FLOPs
+</code></pre>
+<p>W를 누산기의 초기값으로 사용한 FMA 관례다. W가 이미 경계 안에 있고 이번 구간 끝에도 그대로 유지된다면 이번 구간의 필수량은 K와 E의 8 KiB다. 첫 로드와 최종 저장은 더 긴 시간 범위에서 별도로 센다.</p>
+<p>W 한 벌은 64 KiB다. Ada에서 전체 상태를 한 CTA의 shared에 올리려면 48 KiB 초과 동적 할당 opt-in이 필요하다. 100 KiB 중 65 KiB가 예약분을 포함한 W의 몫이므로 다른 자원이 허용해도 상주 상한은 1 CTA/SM이다. 256 threads라면 8/48 ≈ 16.7%다. 독립 상태가 하나이고 이를 한 CTA가 맡는다면 grid에는 CTA가 하나뿐이다.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>매핑</th>
+<th style="text-align:right">주요 CTA 수</th>
+<th>치르는 비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16×16</td>
+<td style="text-align:right">64</td>
+<td>일부 SM에 배정할 작업 자체가 없다.</td>
+</tr>
+<tr>
+<td>16×8</td>
+<td style="text-align:right">128</td>
+<td>열 타일 수가 8에서 16으로 늘어 K 조각의 CTA 간 중복 요청이 증가한다.</td>
+</tr>
+<tr>
+<td>16×16, b축 2분할</td>
+<td style="text-align:right">128</td>
+<td>workspace 방식이라면 FP32 부분합을 쓰고 읽는 데 256 KiB가 추가된다. W는 최종 병합 시 한 번만 더한다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>세 경우의 W 보관 단위는 전체 상태를 한 CTA에 두는 방식과 다르다. 타일별로 자원 한도를 다시 계산한다. 독립 상태가 많으면 분할 비용 없이도 grid를 채울 수 있다. 가능한 최적점은 상태 수, 재사용, 타일당 연산 효율과 병합 비용에 달려 있다.</p>
+<p>이 예제는 <a href="https://arxiv.org/pdf/2407.04620">TTT 논문 §2.4–2.5</a>의 일부 비용을 따로 떼어 본 것이다. 실제 TTT에서는 gradient의 평가점, 토큰별 출력, causal 순서와 다음 mini-batch 상태를 함께 보존해야 한다. online GD를 임의로 묶으면 계산의 의미가 달라질 수 있다.</p>
+</details>
+<p><strong>다음 연구 질문</strong>은 상태가 반복해서 쓰이는 시간을 늘리면서 독립적인 출력 병렬성을 유지할 수 있는가이다. 먼저 같은 의미를 보존하는 두 매핑을 제시하고, 우세한 방식이 바뀔 것으로 예상하는 b, d, 독립 상태 수의 조합을 적어 보자.</p>
+</article><article id="REFERENCES" hidden><a href="#library">← 자료실</a><h1>근거 자료와 적용 범위</h1>
+<p><a href="#CURRICULUM">커리큘럼</a> · <a href="#MODELS">모델</a></p>
+<p>공식 사양, 알고리즘 원문, 이 프로그램에서 정한 실험 가정은 따로 관리한다. 아래 번호를 단원과 모델에서 사용한다. 문서 검토일은 2026-12-12이다. 구현 시에는 실제 설치한 CUDA·드라이버·프로파일러 버전과 해당 버전의 문서도 실험별로 보관한다.</p>
+<h2>NVIDIA 실행 구조와 계측</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>원문</th>
+<th>확인할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/index.html">CUDA Programming Guide</a>와 <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html">Compute Capabilities</a></td>
+<td>thread hierarchy, 실행 순서 보장 범위, 동기화, warp와 block 한도, Cooperative Groups, CUDA Graphs</td>
+</tr>
+<tr>
+<td>N2</td>
+<td><a href="https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf">NVIDIA Ada GPU Architecture</a></td>
+<td>SM 도식과 Appendix A의 RTX 4090 제품 사양. 전체 AD102 구성과 구분한다.</td>
+</tr>
+<tr>
+<td>N3</td>
+<td><a href="https://docs.nvidia.com/cuda/ada-tuning-guide/index.html">Ada Tuning Guide</a></td>
+<td>§1.4.1.1과 §1.4.2.2의 상주 한도, carveout, CTA당 예약분, 동적 할당 opt-in</td>
+</tr>
+<tr>
+<td>N4</td>
+<td><a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html">CUDA C++ Best Practices Guide</a></td>
+<td>타이밍, coalescing, bank conflict, register allocation, occupancy와 성능 관계</td>
+</tr>
+<tr>
+<td>N5</td>
+<td><a href="https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__OCCUPANCY.html">CUDA Runtime Occupancy API</a>와 <a href="https://docs.nvidia.com/nsight-compute/NsightCompute/">Nsight Compute Occupancy Calculator</a></td>
+<td>컴파일된 함수의 최대 상주 block 수와 자원 민감도 확인</td>
+</tr>
+<tr>
+<td>N6</td>
+<td><a href="https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html">Nsight Compute Profiling Guide</a></td>
+<td>SchedulerStats, WarpStateStats, MemoryWorkloadAnalysis, metric suffix, replay, cache control, roofline</td>
+</tr>
+<tr>
+<td>N7</td>
+<td><a href="https://docs.nvidia.com/nsight-systems/UserGuide/index.html">Nsight Systems User Guide</a></td>
+<td>CUDA trace, NVTX, GPU Metrics와 시간축</td>
+</tr>
+<tr>
+<td>N8</td>
+<td><a href="https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__EVENT.html">CUDA Event Management</a></td>
+<td>event 기록, 완료 확인과 구간 경과 시간</td>
+</tr>
+<tr>
+<td>N9</td>
+<td><a href="https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html">Nsight Compute CLI</a></td>
+<td>지원 metric 조회와 replay, cache·clock 설정</td>
+</tr>
+<tr>
+<td>N10</td>
+<td><a href="https://docs.nvidia.com/cuda/parallel-thread-execution/index.html">PTX ISA</a>와 <a href="https://docs.nvidia.com/cuda/cuda-binary-utilities/index.html">CUDA Binary Utilities</a></td>
+<td>가상 명령 수준의 의미와 cuobjdump·nvdisasm으로 보는 실제 코드</td>
+</tr>
+<tr>
+<td>N11</td>
+<td><a href="https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html">Hopper Tuning Guide</a></td>
+<td>세대별 기능의 차이와 TMA 등 Hopper 사례 해석</td>
+</tr>
+</tbody>
+</table></div>
+<h2>성능 모델과 메모리 계층</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>원문</th>
+<th>적용할 때 확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Williams 외, <a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html">Roofline</a></td>
+<td>연산 처리율과 메모리 대역폭이 정하는 상한</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Yang 외, <a href="https://arxiv.org/abs/2009.05257">Hierarchical Roofline Performance Analysis for Deep Learning Applications</a></td>
+<td>계층별 바이트와 그에 맞는 대역폭</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Ballard 외, <a href="https://arxiv.org/abs/0905.2485">Minimizing Communication in Linear Algebra</a></td>
+<td>2단계 메모리 모형의 word 이동 하한과 알고리즘 가정</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Little, <a href="https://doi.org/10.1287/opre.9.3.383">A Proof for the Queuing Formula</a></td>
+<td>같은 경계, 정상 상태의 평균 도착률과 체류 시간</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Amdahl, <a href="https://doi.org/10.1145/1465482.1465560">Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities</a></td>
+<td>고정된 총 작업량과 가속 가능한 구간</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Blumofe·Leiserson, <a href="https://perso.lisn.upsaclay.fr/cecile/ENSEIGNEMENT/IPAR/Exposes/cilk1.pdf">Scheduling Multithreaded Computations by Work Stealing</a></td>
+<td>work와 critical path. 실제 GPU의 scheduler 정책으로 적용하지 않는다.</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Rixner 외, <a href="https://www.cs.rice.edu/CS/Architecture/docs/rixner-isca00.pdf">Memory Access Scheduling</a>과 <a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/12-cache-memories.pdf">CMU Cache Memories 강의</a></td>
+<td>DRAM 접근 순서와 일반적인 cache 정책을 공부하는 자료. Ada의 비공개 정책을 추정하는 근거로 쓰지 않는다.</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Saha·Ye, <a href="https://arxiv.org/abs/2402.07443">The I/O Complexity of Attention, or How Optimal is Flash Attention?</a></td>
+<td>메모리 크기 범위와 계산 모형에 따른 정리의 적용 조건</td>
+</tr>
+</tbody>
+</table></div>
+<h2>커널 매핑</h2>
+<ul>
+<li>K1 · NVIDIA <a href="https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/">Matrix Multiplication Background</a>의 tile 및 wave quantization.</li>
+<li>K2 · NVIDIA CUTLASS <a href="https://docs.nvidia.com/cutlass/latest/media/docs/cpp/efficient_gemm.html">Efficient GEMM in CUDA</a>의 계층별 tiling, pipelining, Split-K.</li>
+<li>K3 · Triton <a href="https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html">Matrix Multiplication</a>의 프로그램 순서와 타일 선택. 예제 구성의 성능은 장치별로 다시 확인한다.</li>
+</ul>
+<h2>연산을 정의하는 논문</h2>
+<ul>
+<li>A1 · <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. Q, K, V의 축과 scaled dot-product attention을 정한다.</li>
+<li>A2 · <a href="https://arxiv.org/abs/1805.02867">Online normalizer calculation for softmax</a>. 행의 최대값과 분모 갱신을 유도한다.</li>
+<li>A3 · <a href="https://arxiv.org/abs/1607.06450">Layer Normalization</a>. 정규화 축과 통계량을 확인한다.</li>
+<li>A4 · <a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a>. 학습과 반복 sampling의 의존성을 구별한다.</li>
+<li>A5 · <a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a>. vector field 학습과 추론 시 ODE 적분을 나눈다.</li>
+<li>A6 · <a href="https://arxiv.org/abs/2410.24164">π₀, A Vision-Language-Action Flow Model for General Robot Control</a>. 관측 조건과 연속 행동 생성 부분을 추적한다.</li>
+<li>A7 · <a href="https://arxiv.org/abs/2301.04104">Mastering Diverse Domains through World Models</a>. 잠재 상태 전이와 병렬 rollout의 사례로 사용한다.</li>
+</ul>
+<h2>연구 방법을 분석할 원문</h2>
+<ol>
+<li>P1 · <a href="https://arxiv.org/abs/2205.14135">FlashAttention</a>. tiling과 IO 분석을 T8의 하한 정리와 함께 읽는다.</li>
+<li>P2 · <a href="https://arxiv.org/abs/2307.08691">FlashAttention-2</a>. sequence 축 병렬화와 warp 간 작업 분배를 나눈다.</li>
+<li>P3 · <a href="https://arxiv.org/abs/2407.08608">FlashAttention-3</a>. 비동기 파이프라인과 정밀도 변경의 기여를 나눈다.</li>
+<li>P4 · <a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for Large Language Model Serving with PagedAttention</a>. 캐시 용량 활용과 서비스 처리량의 연결을 본다.</li>
+<li>P5 · <a href="https://arxiv.org/abs/2501.01005">FlashInfer</a>. 가변 길이 부하 분배와 실행 계획의 비용을 본다.</li>
+<li>P6 · <a href="https://proceedings.mlr.press/v267/sun25h.html">Learning to (Learn at Test Time)</a>, <a href="https://arxiv.org/pdf/2407.04620">원고 §2.4–2.5 및 부록 A</a>, <a href="https://github.com/test-time-training/ttt-lm-kernels">저자 구현</a>. mini-batch 경계와 dual form의 등가 조건을 확인한다.</li>
+<li>P7 · <a href="https://fotstrt.github.io/files/2025-utilgpu.pdf">Understanding GPU Resource Interference One Level Deeper</a>. 경쟁 자원별 민감도 실험의 설계를 읽는다.</li>
+</ol>
+<p>이 문서의 실습 입력, 가상 지연, 타일 선택, 평가 기준은 학습용 제안이다. 각 논문의 실험 결과를 이 프로그램에서 측정한 값으로 사용하지 않는다.</p>
+</article>
+</main>
+<template id="mentor">
+<div class="panel"><b>내 가설</b><p id="follow">두 배치에서 DRAM 읽기와 실행 시간도 sector 수에 비례할까요? 어떤 실험으로 확인할 수 있을까요?</p>
+<textarea id="note" aria-label="내 가설" maxlength="4000" rows="5" placeholder="예측과 근거, 고정할 조건과 반증할 수 있는 관측을 적어 보세요."></textarea>
+<div class="row"><span class="key" id="saved"></span><a id="lablink" href="#LAB_01">문제와 해설 보기 →</a></div>
+<p class="key">가설은 이 브라우저에만 저장됩니다. 표현의 포함 여부만 확인합니다.</p>
+<button id="check">로컬 점검</button><div id="checks" aria-live="polite"></div></div></template>
+<script>
+"use strict";
+const {bank,briefs,resources,docs}={"bank": [{"id": "B01", "unit": "메모리 주소와 coalescing", "title": "한 워프의 연속 읽기", "prompt": "RTX 4090에서 한 워프의 32개 lane이 FP32 배열 X를 읽는다. X의 시작 주소는 32 B 경계에 맞춰져 있고 lane i는 X[i] 하나를 읽는다. 이 load 명령이 접근하는 32 B 구간(sector)은 몇 개인가?", "choices": ["1개", "4개", "8개", "32개"], "answer": 1, "hint": "FP32 한 원소는 4 B다. 한 sector에 원소 몇 개가 들어가는지부터 구해 보자.", "explain": "한 sector에 32 ÷ 4 = 8개가 들어간다. 32개 lane이 연속된 128 B를 읽으므로 4개 sector에 걸친다. 여러 lane의 접근이 묶이는 현상을 coalescing이라고 한다. lane 수와 sector 수를 따로 세어야 한다.", "followup": "읽는 원소 수는 유지하고 lane i가 X[31−i]를 읽도록 순서만 뒤집으면 sector 수가 바뀔까? 주소 집합으로 설명해 보자.", "ref": "N4"}, {"id": "B02", "unit": "메모리 주소와 coalescing", "title": "한 칸 밀려난 시작점", "prompt": "32 B 경계에 맞춘 FP32 배열 X에서 한 워프의 32개 lane이 X[1]부터 X[32]까지 한 원소씩 읽는다. FP32는 4 B다. 단일 load가 접근하는 서로 다른 32 B sector는 몇 개인가?", "numeric": true, "suffix": "개", "answer": 5, "hint": "처음 접하는 sector와 마지막에 접하는 sector의 번호를 구하자. 두 끝도 포함한다.", "explain": "X[1]은 번호 0인 sector, X[32]는 번호 4인 sector에 있다. 0부터 4까지 총 5개다. 유효 데이터는 128 B로 같지만 양 끝에서 sector를 일부만 쓴다.", "followup": "다음 워프가 X[33]부터 X[64]까지 읽는다면 두 워프가 공유하는 sector는 어디인가? DRAM에서 실제로 읽은 양은 무엇으로 확인할까?", "ref": "N4"}, {"id": "B03", "unit": "메모리 주소와 coalescing", "title": "워프별 합과 고유 주소", "prompt": "한 블록의 워프 8개가 32 B 경계에 맞춘 FP32 원소 256개를 읽는다. 워프 번호 w는 0~7, lane 번호 i는 0~31이다. A는 X[32w+i], B는 X[8i+w]를 읽는다. 워프당 접근하는 32 B sector는 A가 4개, B가 32개다. 이 정보로 확정할 수 있는 것은?", "choices": ["B의 DRAM 읽기 바이트는 A의 8배다.", "B의 실행 시간은 A의 8배다.", "B는 고유한 원소를 A보다 8배 많이 읽는다.", "두 배치 모두 블록 전체의 고유 sector 수는 32개다."], "answer": 3, "hint": "B에서 w만 바꾸면 같은 sector 안의 다른 원소로 이동하는지 살펴보자.", "explain": "두 배치 모두 X[0]부터 X[255]까지 한 번씩 읽는다. 서로 다른 sector는 256 × 4 ÷ 32 = 32개다. B의 워프별 sector 수를 합치면 256개지만 워프 사이에 같은 sector가 등장한다. 캐시 재사용을 확인해야 DRAM 전송량 차이를 설명할 수 있다.", "followup": "두 배치의 DRAM 읽기량은 비슷한데 시간 차이가 크다면, Nsight Compute에서 어느 계층의 요청 수나 처리량을 먼저 비교할까?", "ref": "N4"}, {"id": "B04", "unit": "워프와 분기", "title": "끝에 남은 스레드", "prompt": "CUDA의 1차원 블록 하나에 스레드가 70개 있다. 워프 하나의 폭은 32개 스레드다. 이 블록 하나를 상주시킬 때 필요한 워프 슬롯은 몇 개인가?", "numeric": true, "suffix": "개", "answer": 3, "hint": "같은 블록 안에서 32개씩 묶고, 남은 스레드의 자리를 따로 생각해 보자.", "explain": "70 = 32 × 2 + 6이다. 마지막 6개 스레드도 워프 한 자리를 차지하므로 총 3개다. 다른 블록의 스레드와 마지막 한 자리를 나눠 쓰지 않는다.", "followup": "스레드가 64개인 블록과 65개인 블록은 워프 슬롯 수가 어떻게 다른가? 전체 처리 원소 수를 고정하려면 grid 크기를 어떻게 조절할까?", "ref": "N1"}, {"id": "B05", "unit": "워프와 분기", "title": "서로 다른 경로를 고르는 순간", "prompt": "스레드 64개가 있는 1차원 블록에서 t는 0부터 시작하는 threadIdx.x다. 워프는 t=0~31과 t=32~63으로 구성된다. 모든 스레드가 if와 else 중 한쪽을 실행한다. 각 워프 안에서 모든 스레드의 분기 조건이 같은 식은?", "choices": ["t % 2 == 0", "t \u003c 16", "t \u003c 32", "t % 32 \u003c 16"], "answer": 2, "hint": "블록 전체를 한꺼번에 보지 말고 t=0, 15, 16, 31과 t=32, 47, 48, 63을 나눠 확인하자.", "explain": "t \u003c 32는 첫 워프에서 전부 참이고 둘째 워프에서 전부 거짓이다. 다른 식은 적어도 한 워프 안에서 참과 거짓이 섞인다. 실제 코드가 분기 명령을 쓰는지는 컴파일된 SASS로 확인한다.", "followup": "두 경로의 작업량이 크게 다르면 워프 안의 분기 결과가 같아도 어떤 불균형이 남을 수 있을까?", "ref": "N1"}, {"id": "B06", "unit": "워프와 분기", "title": "기다리는 워프와 발행 가능한 워프", "prompt": "한 스케줄러에 상주한 워프가 4개다. W0과 W1은 다음 명령에 필요한 load 결과를 기다리고, W2와 W3은 모두 발행 조건을 만족한다. 이번 사이클에는 W2만 선택됐다. active, eligible, issued 워프 수를 순서대로 고르면?", "choices": ["4, 2, 1", "4, 1, 1", "2, 2, 1", "4, 2, 2"], "answer": 0, "hint": "선택받지 못한 W3도 이번 사이클에 실행할 준비가 되어 있었다.", "explain": "상주한 네 워프가 active다. 이 중 발행할 준비가 된 W2와 W3이 eligible이고 선택된 W2 하나가 issued다. 준비된 워프 수와 선택된 워프 수를 구분해야 발행 기회가 왜 줄었는지 추적할 수 있다.", "followup": "상주 워프 수는 그대로인데 eligible이 자주 0이 된다. 독립적인 load를 늘리는 실험에서 어떤 지표가 바뀌면 의존성 가설을 지지할까?", "ref": "N6"}, {"id": "B07", "unit": "SM 상주 자원", "title": "블록을 하나 더 넣을 수 있을까?", "prompt": "RTX 4090의 SM 하나에 워프 48개, 블록 24개, 공유 메모리 100 KiB까지 둘 수 있다고 가정한다. 한 블록은 8개 워프와 예약분을 포함한 공유 메모리 33 KiB를 쓴다. 다른 제약을 무시하면 동시 상주 블록의 상한과 제한 자원은?", "choices": ["24개 · 블록 수", "6개 · 워프 수", "4개 · 공유 메모리", "3개 · 공유 메모리"], "answer": 3, "hint": "자원별로 온전한 블록이 몇 개 들어가는지 구한 뒤 가장 작은 값을 고르자.", "explain": "블록 수 한도는 24개다. 워프 기준으로는 48 ÷ 8 = 6개, 공유 메모리 기준으로는 100 ÷ 33의 정수 부분인 3개다. 3개를 넣고 남은 1 KiB로는 네 번째 블록을 수용할 수 없다.", "followup": "동일한 블록이 SM 하나에 4개까지 들어가려면 예약분을 포함한 블록당 공유 메모리를 몇 KiB까지 줄여야 할까?", "ref": "N3"}, {"id": "B08", "unit": "SM 상주 자원", "title": "이론 점유율 계산", "prompt": "어떤 커널은 RTX 4090의 SM 하나에 최대 3개 블록이 동시에 상주할 수 있다. 블록당 스레드는 256개, 워프 폭은 32개, SM당 최대 워프는 48개다. 이론 점유율(theoretical occupancy)을 백분율로 구하라.", "numeric": true, "suffix": "%", "answer": 50, "hint": "점유율의 분자는 상주 가능한 워프 수, 분모는 SM이 지원하는 최대 워프 수다.", "explain": "블록당 256 ÷ 32 = 8개 워프가 있고 3개 블록이면 24개다. 이론 점유율은 24 ÷ 48 × 100 = 50%다. 실제 시간 평균 점유율은 grid 크기와 블록이 종료되는 시점에도 영향을 받는다.", "followup": "이론 점유율이 같은 두 커널이 서로 다른 발행률을 보인다면 어떤 명령 의존성과 스케줄러 지표를 비교할까?", "ref": "N3"}, {"id": "B09", "unit": "SM 상주 자원", "title": "점유율 가설을 시험하는 실험", "prompt": "상주 블록 수가 줄어들면 대기 시간을 숨기기 어려워져 커널이 느려진다는 가설을 시험한다. 계산과 메모리 접근을 최대한 유지하며 상주량의 영향을 살펴보기에 가장 적합한 실험은?", "choices": ["입력을 두 배로 늘리고 전체 실행 시간을 비교한다.", "동일 바이너리의 미사용 동적 공유 메모리 예약량을 바꾸고 상주 한도, 발행률, 시간을 비교한다.", "블록 크기와 연산 정밀도를 동시에 바꿔 점유율을 비교한다.", "레지스터 수를 제한해 다시 컴파일한 뒤 이론 점유율만 비교한다."], "answer": 1, "hint": "코드와 작업량을 유지한 채 블록당 예약 자원을 바꿀 방법을 찾자.", "explain": "사용하지 않는 공유 메모리를 추가로 예약하면 같은 커널의 상주 블록 상한을 조절할 수 있다. 실제로 상한이 바뀌었는지 확인하고, L1과 공유 메모리의 용량 배분도 점검한다. 점유율이 바뀌어도 발행률과 시간이 유지된다면 이 가설의 근거가 약해진다.", "followup": "공유 메모리를 늘릴 때 L1 크기도 바뀐다면 캐시 효과를 구분할 대조군을 어떻게 만들까?", "ref": "N4"}, {"id": "B10", "unit": "합산 트리와 동기화", "title": "덧셈은 몇 번 필요한가?", "prompt": "정수 8개를 두 값씩 더해 합 하나를 만드는 reduction을 수행한다. 0으로 초기화한 누산기에 더하는 연산은 없고 오버플로도 없다. 균형 트리로 합칠 때 전체 덧셈 횟수는?", "choices": ["7회", "3회", "4회", "8회"], "answer": 0, "hint": "두 값을 하나로 합칠 때마다 아직 합쳐야 할 값의 개수는 얼마나 줄어드는가?", "explain": "첫 단계에 4회, 둘째 단계에 2회, 마지막에 1회를 더해 총 7회다. 3은 트리의 깊이다. 직렬 합도 7회가 필요하지만 트리는 같은 단계의 독립적인 덧셈을 동시에 실행할 수 있다.", "followup": "입력이 9개라면 홀로 남은 값을 다음 단계로 넘길 때 총 덧셈 수와 단계 수는 어떻게 변할까?", "ref": "T6"}, {"id": "B11", "unit": "합산 트리와 동기화", "title": "가장 긴 의존 경로", "prompt": "입력 256개를 균형 이진 트리로 합산한다. 한 단계에서 서로 독립인 덧셈을 모두 동시에 할 수 있고, 결과는 다음 단계부터 쓴다. 통신과 동기화 시간을 무시하면 첫 입력에서 최종 합까지 몇 단계의 덧셈이 필요한가?", "numeric": true, "suffix": "단계", "answer": 8, "hint": "처음에는 256개의 값이 있다. 한 단계가 끝날 때마다 값이 절반으로 줄어든다.", "explain": "256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1로 8단계다. 덧셈 자체는 255회다. 이론적 의존 경로 길이만 계산했기 때문에 실제 GPU에서 8사이클에 끝난다고 예측할 수는 없다.", "followup": "각 스레드가 먼저 4개씩 직렬 합산하고 64개 부분합만 트리로 병합하면 의존 경로와 필요한 병렬 작업 수가 어떻게 달라질까?", "ref": "T6"}, {"id": "B12", "unit": "합산 트리와 동기화", "title": "부분합을 읽기 전의 약속", "prompt": "한 CUDA 블록 안에 워프가 8개 있다. 각 워프 대표가 공유 메모리의 서로 다른 칸에 부분합을 쓴 뒤 워프 0이 8개 칸을 모두 읽는다. 모든 스레드가 아직 실행 중이다. 읽기 전에 모든 쓰기의 완료와 가시성을 보장하는 방법은?", "choices": ["워프 0의 모든 lane이 __syncwarp()를 호출한다.", "부분합 배열에 volatile만 붙인다.", "블록의 모든 스레드가 같은 __syncthreads()에 도달한 뒤 워프 0이 읽는다.", "각 워프 대표가 __threadfence_block()을 호출한 직후 워프 0이 읽는다."], "answer": 2, "hint": "다른 워프에서 아직 쓰기를 시작하지 않았을 가능성까지 고려하자.", "explain": "블록 전체가 참여하는 __syncthreads()는 앞선 공유 메모리 쓰기를 참여 스레드가 볼 수 있도록 동기화한다. __syncwarp()의 범위는 한 워프이며 메모리 펜스만으로는 모든 생산자의 도착을 기다릴 수 없다.", "followup": "마지막 블록에 유효 입력이 적을 때 일부 스레드의 조기 종료를 피하면서 블록 동기화와 합의 정확성을 어떻게 유지할까?", "ref": "N1"}, {"id": "B13", "unit": "공유 메모리와 뱅크", "title": "같은 값이 필요한 32개 lane", "prompt": "RTX 4090에서 한 워프의 32개 lane이 하나의 shared memory load 명령으로 정확히 같은 FP32 원소를 읽는다. 이때 공유 메모리 뱅크는 이 요청을 어떻게 처리하는가?", "choices": ["32개 lane의 읽기를 모두 직렬화한다.", "주소가 자동으로 32개 뱅크에 분산된다.", "한 lane만 유효한 값을 얻는다.", "동일한 값을 broadcast로 전달한다."], "answer": 3, "hint": "같은 뱅크의 서로 다른 원소가 필요한 상황과 같은 원소 하나가 필요한 상황을 구분하자.", "explain": "한 워프가 공유 메모리의 동일한 32비트 원소를 읽으면 하나의 값을 여러 lane에 전달할 수 있다. 한 뱅크의 서로 다른 원소를 읽을 때 발생하는 bank conflict와 구분해야 한다. 이 규칙은 읽기에 해당한다.", "followup": "16개 lane이 한 주소를, 나머지 16개가 같은 뱅크의 다른 주소를 읽으면 한 뱅크에 필요한 서로 다른 값은 몇 개인가?", "ref": "N4"}, {"id": "B14", "unit": "공유 메모리와 뱅크", "title": "접근 간격과 뱅크 번호", "prompt": "공유 메모리의 32비트 word 번호 j는 j mod 32번 뱅크에 배치된다. 한 워프의 32개 lane이 하나의 명령으로 서로 다른 word를 읽고, lane i는 word 2i를 읽는다. 사용한 뱅크 수와 각 사용 뱅크가 읽어야 할 word 수는?", "choices": ["32개 뱅크에 1개씩", "16개 뱅크에 2개씩", "8개 뱅크에 4개씩", "1개 뱅크에 32개"], "answer": 1, "hint": "lane 0과 lane 16의 word 번호를 각각 32로 나눈 나머지를 비교하자.", "explain": "뱅크 번호가 0, 2, …, 30을 두 번 반복한다. lane 0과 16은 각각 word 0과 32를 읽어 같은 뱅크의 서로 다른 값이 필요하다. 사용한 뱅크 16개 모두에서 2-way 충돌이 생긴다.", "followup": "접근 간격을 2 word에서 3 word로 바꾸면 같은 뱅크 번호가 처음으로 반복되기까지 몇 lane이 필요할까?", "ref": "N4"}, {"id": "B15", "unit": "공유 메모리와 뱅크", "title": "전치 타일에 여백 넣기", "prompt": "행 우선으로 저장한 공유 메모리 FP32 타일의 유효 크기는 32×32다. 워프의 lane i가 단일 명령으로 i행 0열을 읽는다. 연속된 32비트 word는 32개 뱅크를 순환한다. 행 끝에 여백을 넣어 충돌을 없애려면 한 행의 물리적 길이를 최소 몇 원소로 정해야 하는가?", "choices": ["32개", "34개", "33개", "64개"], "answer": 2, "hint": "행의 물리적 길이를 p라 하면 뱅크 번호는 (기준 번호 + i × p) mod 32다.", "explain": "길이 32에서는 모든 행의 첫 원소가 한 뱅크에 모인다. 33은 32로 나눈 나머지가 1이라 다음 행마다 뱅크가 하나씩 이동한다. 32개 행에 4 B씩 여백을 넣으면 총 128 B가 추가된다.", "followup": "패딩 후 bank conflict는 줄었는데 실행 시간은 그대로였다. 공유 메모리 할당과 SM 상주량이 어떻게 변했는지 확인할 실험을 설계해 보자.", "ref": "N4"}, {"id": "B16", "unit": "타일과 병렬성", "title": "남는 행과 열도 한 타일", "prompt": "행렬곱의 출력 C는 130행 100열이다. 블록 하나가 최대 64행 32열의 출력 타일 하나를 맡는다. 경계를 넘는 원소는 계산에서 제외하고, K축은 나누지 않는다. 전체 출력을 계산하려면 블록이 최소 몇 개 필요한가?", "numeric": true, "suffix": "개", "answer": 12, "hint": "출력 타일은 직사각형이다. 행 방향과 열 방향의 타일 수를 각각 올림하자.", "explain": "행은 64 + 64 + 2로 나뉘어 3개, 열은 32 + 32 + 32 + 4로 나뉘어 4개 타일이 필요하다. 블록은 3 × 4 = 12개다. 전체 원소 수를 타일 면적으로 나누면 가장자리의 빈자리를 놓친다.", "followup": "모든 블록이 같은 크기의 연산 타일을 예약한다면 유효한 출력 원소가 차지하는 비율은 얼마인가? 끝 타일의 비용을 어떤 방식으로 확인할까?", "ref": "K1"}, {"id": "B17", "unit": "타일과 병렬성", "title": "타일을 키우면 덜 읽는 입력", "prompt": "C = XW에서 X는 128×64, W는 64×128이다. 블록 하나가 출력 타일 하나를 완성하며 필요한 X와 W 원소를 각각 한 번씩 요청한다. 출력 타일을 32×32에서 64×32로 키우면 모든 블록의 논리적 읽기 요청량은 어떻게 변하는가? 캐시 효과는 제외한다.", "choices": ["X는 같고 W는 절반이다.", "X는 절반이고 W는 같다.", "X와 W 모두 절반이다.", "X와 W 모두 같다."], "answer": 0, "hint": "같은 X 행을 공유하는 출력 타일이 몇 개인지, 같은 W 열을 공유하는 출력 타일이 몇 개인지 각각 세어 보자.", "explain": "출력의 열 방향 타일은 두 경우 모두 4개여서 X 원소마다 4회 요청한다. 행 방향 타일은 4개에서 2개로 줄어 W 원소당 요청이 절반으로 준다. 총 블록 수가 줄어드는 만큼 사용할 수 있는 병렬 작업 수도 달라진다.", "followup": "출력 타일을 64×32에서 32×64로 바꾸면 재사용이 유리해지는 입력은 어느 쪽인가? 이 차이가 DRAM 바이트에도 나타날 조건은 무엇일까?", "ref": "K2"}, {"id": "B18", "unit": "타일과 병렬성", "title": "마지막 웨이브의 빈자리", "prompt": "128개 SM이 각각 블록 하나만 동시에 실행하는 가상 모델을 생각하자. 모든 블록의 실행 시간은 같고 한 웨이브(wave)가 끝나면 다음 웨이브가 시작된다. 블록 129개를 실행할 때 전체 웨이브 수와 마지막 웨이브에 할당되는 블록 수는?", "choices": ["1회 · 129개", "2회 · 1개", "2회 · 64개", "2회 · 128개"], "answer": 1, "hint": "첫 번째 웨이브에 동시에 실행할 수 있는 만큼 블록을 배정한 뒤 남은 수를 구하자.", "explain": "한 웨이브의 수용량은 128 × 1 = 128개다. 첫 웨이브 후 1개가 남아 두 번째 웨이브가 필요하다. 실제 GPU에서는 블록이 끝날 때마다 빈자리에 다음 블록을 넣을 수 있어 가상 모델로 실측 시간을 확정할 수 없다.", "followup": "블록 수를 127, 128, 129, 256으로 바꾸며 같은 블록 작업을 반복한다면 어떤 시간 변화를 예상하는가? 예측이 틀릴 수 있는 조건도 적어 보자.", "ref": "K1"}, {"id": "I01", "unit": "선형층과 배치", "title": "벡터 여덟 개를 한 번에", "prompt": "선형층에 입력 벡터 8개가 들어온다. 각 벡터의 길이는 256이고 모든 입력에 같은 가중치 W[256, 512]를 쓴다. 8번의 GEMV를 한 번의 GEMM으로 묶을 때 수학적으로 보장되는 사실은 무엇일까?", "choices": ["가중치 원소 수가 8배로 늘어난다.", "출력 하나에 필요한 곱셈 수가 8분의 1로 줄어든다.", "출력은 [8, 512]이고 한 가중치가 8개 행의 계산에 쓰인다.", "DRAM에서 가중치를 읽는 횟수가 정확히 8분의 1로 줄어든다."], "answer": 2, "hint": "출력 Y의 한 원소를 입력 행과 가중치 열의 내적으로 써 보자.", "explain": "Y[i,j]는 길이 256인 내적이다. 한 가중치 W[k,j]가 i=0…7의 출력에 모두 기여한다. GEMM으로 묶으면 재사용을 구현할 기회가 생긴다. 실제 DRAM 읽기 횟수는 타일 배치와 캐시 상태에도 달려 있다.", "followup": "같은 W를 쓰는 8회 GEMV가 이미 L2를 잘 활용한다면, GEMM의 이득을 어떤 지표로 설명할 수 있을까?", "ref": "K1"}, {"id": "I02", "unit": "선형층과 배치", "title": "가중치는 한 벌만", "prompt": "Y = XW에서 X[8, 256], W[256, 512], Y[8, 512]가 모두 FP16이다. X와 W를 한 번씩 읽고 Y를 한 번 쓴다. 다른 텐서 이동이 없다면 총 몇 KiB를 옮길까? 1 KiB는 1,024 B다.", "numeric": true, "suffix": "KiB", "answer": 268, "hint": "X, W, Y의 원소 수를 각각 구하고 마지막에 원소당 2 B를 곱하자.", "explain": "X는 4 KiB, W는 256 KiB, Y는 8 KiB이므로 총 268 KiB다. 여덟 행이 같은 W를 쓴다. 이 값은 문제에서 정한 읽기·쓰기 횟수로 계산한 양이며 실측 DRAM 전송량은 달라질 수 있다.", "followup": "W를 입력 행마다 별도로 읽는 구현이라면 논리 요청량과 산술 강도는 어떻게 달라질까?", "ref": "K1"}, {"id": "I03", "unit": "선형층과 배치", "title": "배치를 늘린 뒤의 상한", "prompt": "가상 GPU의 연산 상한은 12 TFLOP/s, DRAM 대역폭 상한은 1 TB/s다. 배치를 늘리자 선형층의 DRAM 기준 산술 강도가 4에서 16 FLOP/B로 올랐다. 다른 제약을 제외한 Roofline 처리율 상한은 어떻게 바뀔까? T는 10¹²이다.", "choices": ["4 → 16 TFLOP/s", "4 → 12 TFLOP/s", "1 → 4 TFLOP/s", "12 → 12 TFLOP/s"], "answer": 1, "hint": "DRAM이 허용하는 처리율을 먼저 구하고 연산 상한과 비교하자.", "explain": "Roofline 상한은 min(연산 상한, 대역폭 × 산술 강도)다. 두 조건에서 DRAM이 허용하는 값은 4와 16 TFLOP/s이고 두 번째 값은 연산 상한 12에 걸린다. 상한이 3배가 되어도 실제 지연이 3분의 1이 된다는 보장은 없다.", "followup": "배치를 늘려 처리율이 향상돼도 입력 한 건의 응답 시간이 길어질 수 있는 조건은 무엇일까?", "ref": "T1"}, {"id": "I04", "unit": "정규화와 통계량", "title": "어느 축에서 합칠까?", "prompt": "입력 X[배치 4, 토큰 128, 특성 768]에 마지막 축만 정규화하는 LayerNorm을 적용한다. 평균과 분산 한 쌍을 공유하는 원소의 범위와 필요한 쌍의 수를 고르자.", "choices": ["특성 하나의 모든 배치·토큰, 768쌍", "배치 하나의 모든 토큰·특성, 4쌍", "토큰 위치 하나의 모든 배치·특성, 128쌍", "배치와 토큰이 같은 특성 768개, 512쌍"], "answer": 3, "hint": "한 행의 길이가 768이 되도록 앞의 두 축을 하나로 합쳐 보자.", "explain": "배치와 토큰 인덱스를 고정하고 특성 축에서만 평균과 분산을 구한다. 서로 독립인 행은 4 × 128 = 512개다. 여러 행을 묶어 처리해도 통계량은 행마다 따로 유지해야 한다.", "followup": "행이 4개뿐이고 각 행이 매우 길다면 한 행을 여러 CTA에 맡길 때 어떤 통신이 필요할까?", "ref": "A3"}, {"id": "I05", "unit": "정규화와 통계량", "title": "두 번째 읽기를 없애면", "prompt": "LayerNorm이 FP16 입력 512행 × 1,024열을 통계 계산에 한 번, 출력 계산에 한 번 전역 메모리에 요청한다. 행을 온칩에 보관해 두 번째 요청을 없앴다. 나머지 접근이 같다면 줄어든 논리 읽기량은 몇 KiB일까? 1 KiB는 1,024 B다.", "numeric": true, "suffix": "KiB", "answer": 1024, "hint": "사라진 접근은 전체 입력을 한 번 읽는 비용이다.", "explain": "한 행은 1,024 × 2 B = 2 KiB다. 512행에서 한 번씩 읽기를 없애면 1,024 KiB가 줄어든다. 두 번째 읽기가 캐시에 맞았다면 DRAM 바이트 차이는 이보다 작을 수 있다.", "followup": "행을 보관하느라 register 사용량이 늘었다면 어떤 크기부터 재읽기가 더 빠른지 어떻게 실험할까?", "ref": "T2"}, {"id": "I06", "unit": "정규화와 통계량", "title": "크기가 다른 두 조각", "prompt": "한 행을 두 CTA가 나눠 처리한다. 첫 조각의 원소 2개는 모두 0이고 둘째 조각의 원소 6개는 모두 4다. LayerNorm에서 쓸 전체 행의 평균과 분산은 얼마일까? 분산은 원소 수 8로 나누고 ε를 더하기 전의 값이다.", "choices": ["평균 3, 분산 3", "평균 2, 분산 4", "평균 3, 분산 0", "평균 2, 분산 0"], "answer": 0, "hint": "두 조각 안의 분산이 모두 0이어도 조각별 평균이 다르다. 전체 평균에서 각 원소까지의 거리를 계산하자.", "explain": "전체 평균은 (2×0 + 6×4)/8 = 3이다. 분산은 (2×9 + 6×1)/8 = 3이다. 조각별 분산만 평균하면 두 그룹의 평균 차이에서 생기는 변동을 놓친다.", "followup": "원소를 다시 읽지 않고 두 조각의 분산을 합치려면 각 CTA가 어떤 정보를 남겨야 할까?", "ref": "A3"}, {"id": "I07", "unit": "Softmax와 Attention", "title": "최댓값이 바뀌면", "prompt": "Online softmax가 지금까지 본 점수의 최댓값 m=1과 분모 L=Σ exp(s−m)=2를 저장했다. 점수 하나가 추가되어 최댓값이 1+ln 2가 되었다. 새 최댓값을 기준으로 한 분모는 얼마일까?", "choices": ["1", "2", "3", "5"], "answer": 1, "hint": "새 점수의 기여분을 더하기 전에 기존 항들의 지수 기준부터 바꾸자.", "explain": "이전 항은 모두 exp(−ln 2) = 1/2배가 된다. 새 점수는 새 최댓값과 같으므로 1을 더한다. 새 분모는 2×(1/2)+1 = 2다. 이전 분모를 그대로 쓰면 3으로 잘못 계산한다.", "followup": "Attention에서 분자 Σ exp(s−m)V도 누적 중이라면 기존 분자에는 어떤 보정이 필요할까?", "ref": "A2"}, {"id": "I08", "unit": "Softmax와 Attention", "title": "점수 행렬 한 벌의 크기", "prompt": "배치 2개, head 8개로 self-attention을 계산한다. 각 head의 Q와 K는 모두 [1,024, 64]다. 모든 쌍의 점수 QKᵀ를 FP16 버퍼 하나에 담을 때 필요한 저장 공간은 몇 MiB일까? 1 MiB는 2²⁰ B다.", "numeric": true, "suffix": "MiB", "answer": 32, "hint": "Q와 K에서 내적에 쓰여 사라지는 축과 결과에 남는 축을 구분하자.", "explain": "길이 64의 내적이 점수 하나를 만든다. 버퍼 전체는 2×8×1,024×1,024×2 B = 32 MiB다. 한 벌의 저장 공간만 센 값이므로 읽기와 쓰기를 더할 필요가 없다.", "followup": "시퀀스 길이가 두 배가 될 때 점수 버퍼와 Q 입력의 크기는 각각 몇 배가 될까?", "ref": "A1"}, {"id": "I09", "unit": "Softmax와 Attention", "title": "저장하지 않아도 되는 값", "prompt": "한 query에 대해 attention 출력 Σ softmax(s)ᵢVᵢ만 필요하다. 유한한 점수를 타일별로 한 번씩 읽고 처리한 타일은 버린다. 실수 연산을 가정할 때, 다음 타일과 정확히 병합할 수 있는 상태는 무엇일까?", "choices": ["이전 타일의 평균 점수와 평균 V", "가장 큰 점수와 그 위치의 V", "누적 최댓값 m, Σ exp(sᵢ−m), Σ exp(sᵢ−m)Vᵢ", "타일마다 정규화한 출력 벡터의 합과 타일 개수"], "answer": 2, "hint": "두 타일의 출력에 같은 가중치를 주려면 어떤 조건이 필요할까? 타일마다 분모가 다를 수 있다.", "explain": "공통 최댓값으로 각 타일의 분모와 가중합을 다시 맞춘 뒤 각각 더한다. 마지막에 가중합을 분모로 나누면 된다. 타일별 출력만 평균하면 점수가 큰 타일의 상대적 기여가 사라진다.", "followup": "출력뿐 아니라 모든 attention 확률도 외부에 반환해야 한다면 어떤 저장 비용이 새로 생길까?", "ref": "P1"}, {"id": "I10", "unit": "커널 결합과 데이터 수명", "title": "중간값의 왕복 비용", "prompt": "선형층이 FP16 중간값 Z[512, 2,048]를 전역 메모리에 한 번 쓰고 다음 활성화 커널이 한 번 읽는다. 두 연산을 결합해 Z를 온칩에서 소비한다. 최종 출력 쓰기가 그대로라면 사라진 논리 전송량은 몇 MiB일까? 1 MiB는 2²⁰ B다.", "numeric": true, "suffix": "MiB", "answer": 4, "hint": "Z를 보관할 때의 크기와 Z가 메모리 경계를 넘은 횟수를 따로 구하자.", "explain": "Z 한 벌의 크기는 512×2,048×2 B = 2 MiB다. 쓰기와 읽기가 한 번씩 사라져 총 4 MiB가 줄어든다. 두 버전 모두 남기는 최종 출력은 절감량에서 제외한다.", "followup": "분리한 커널에서 Z가 L2에 남는 경우 실제 DRAM 절감량은 어떻게 확인할까?", "ref": "K2"}, {"id": "I11", "unit": "커널 결합과 데이터 수명", "title": "분기된 중간값", "prompt": "Z = XW를 계산한 뒤 GELU(Z)와 별도의 보조 커널이 원래 Z를 각각 읽는다. GEMM에 GELU만 결합한다. 보조 커널은 전역 메모리에서 Z를 한 번 읽어야 하며 Z를 재계산할 수 없다. Z에 대한 논리 접근은 어떻게 변할까?", "choices": ["쓰기 1회와 읽기 2회가 모두 사라진다.", "쓰기 1회가 남고 읽기 2회가 모두 사라진다.", "쓰기 1회와 읽기 2회가 모두 남는다.", "쓰기 1회와 보조 커널의 읽기 1회가 남는다."], "answer": 3, "hint": "결합된 커널 밖에서 원래 Z를 마지막으로 사용하는 연산을 찾자.", "explain": "GELU는 온칩의 Z를 바로 쓸 수 있다. 보조 커널은 원래 Z가 필요하므로 결합한 커널이 Z도 출력해야 한다. Z 읽기 한 번만 없어진다. 데이터 수명은 마지막 소비자까지 이어진다.", "followup": "보조 연산도 같은 타일에서 수행할 수 있다면 어떤 자원 비용과 전송 절감을 비교해야 할까?", "ref": "K2"}, {"id": "I12", "unit": "커널 결합과 데이터 수명", "title": "결합했는데 느려졌다", "prompt": "가상의 비교에서 결합 후 중간값 요청량이 줄었지만 레이어 지연은 늘었다. register 할당량이 두 배가 됐고 local memory 요청도 늘었다. register spill이 지연 증가의 원인이라는 가설을 가장 잘 검증하는 방법은 무엇일까?", "choices": ["spill 명령을 확인하고, 누산값 수명을 줄인 변형에서 spill과 지연을 함께 비교한다.", "local memory 요청을 전부 spill로 세고 증가율을 지연 증가율에 대입한다.", "register 상한만 낮춘 뒤 이론 occupancy가 가장 높은 버전을 고른다.", "결합 버전에서 연산 정밀도와 타일 크기를 함께 바꾸고 최고 속도를 비교한다."], "answer": 0, "hint": "local memory를 쓰는 이유는 여러 가지다. spill을 직접 확인할 근거와 개입 후 시간 변화가 모두 필요하다.", "explain": "컴파일러의 spill 보고와 실제 명령을 대조한 뒤 같은 입력·정밀도·타일에서 살아 있는 누산값을 줄여 본다. spill과 지연이 함께 줄면 가설이 강해진다. 명령 수와 상주량도 달라졌는지 확인해야 한다.", "followup": "spill이 사라져도 지연이 그대로라면 다음에는 어떤 병목을 의심하고 어떤 대조군을 만들까?", "ref": "N4"}, {"id": "I13", "unit": "역전파와 가중치 갱신", "title": "가중치 기울기의 합산 축", "prompt": "선형층 Y = XW에서 X는 [M, K], W는 [K, N]이다. 출력 기울기 G는 [M, N]이다. M개의 입력 행을 같은 W로 처리했다. 가중치 기울기 dW의 식과 부분합을 합칠 축은 무엇일까?", "choices": ["GWᵀ, N축", "XGᵀ, K축", "XᵀG, M축", "GᵀX, M축"], "answer": 2, "hint": "가중치 W[k,j] 하나가 어떤 출력들에 기여했는지 추적하자. 기울기의 모양도 W와 같아야 한다.", "explain": "dW[k,j] = Σᵢ X[i,k]G[i,j]다. 모든 입력 행 i의 기여를 더하면 [K, N]이 남는다. GᵀX는 그 전치이고 GWᵀ는 입력 기울기 dX다.", "followup": "입력 행을 네 그룹으로 나눠 dW를 계산한다면 그룹 간에 어떤 데이터를 합쳐야 할까?", "ref": "K1"}, {"id": "I14", "unit": "역전파와 가중치 갱신", "title": "부분 기울기의 작업 공간", "prompt": "한 선형층에서 입력 행을 4개 그룹으로 나눠 각 그룹이 [256, 512] 크기의 FP32 부분 기울기를 만든다. 네 버퍼를 동시에 전역 메모리에 보관하고 이후 두 번째 커널이 합친다. 최종 기울기를 제외한 임시 버퍼는 총 몇 KiB일까? 1 KiB는 1,024 B다.", "numeric": true, "suffix": "KiB", "answer": 2048, "hint": "각 그룹이 가중치의 모든 원소에 기여한다. 분할한 축이 결과 행렬에도 남는지 확인하자.", "explain": "각 버퍼는 256×512×4 B = 512 KiB다. 네 벌을 동시에 보관하므로 2,048 KiB가 필요하다. 이후 네 벌을 다시 읽는 비용은 전송량에 들어가며 저장 공간을 두 배로 늘리지는 않는다.", "followup": "부분 기울기 버퍼를 atomic 누적으로 바꾸면 저장 공간을 아끼는 대신 어떤 경합과 오차가 생길 수 있을까?", "ref": "K2"}, {"id": "I15", "unit": "역전파와 가중치 갱신", "title": "기존 가중치의 마지막 사용", "prompt": "같은 순전파의 X와 출력 기울기 G로 dX = GWᵀ와 dW = XᵀG를 구한 뒤 W를 제자리에서 갱신한다. dX와 dW를 서로 다른 CUDA stream에서 계산하며 W의 복사본은 없다. 갱신 커널이 반드시 기다려야 할 조건은 무엇일까?", "choices": ["dX 계산의 W 읽기와 dW 쓰기가 모두 완료되어야 한다.", "dW 쓰기만 완료되면 된다.", "dX와 dW가 모두 실행 대기열에 올라가면 된다.", "dX 출력 쓰기만 완료되면 된다."], "answer": 0, "hint": "갱신 커널이 읽어야 할 값과 덮어쓸 값을 따로 나열하자.", "explain": "갱신은 완성된 dW를 읽고 기존 W를 덮어쓴다. dX가 W를 읽는 도중 갱신하면 서로 다른 시점의 가중치가 섞일 수 있다. 각 커널 뒤에 이벤트를 기록하고 갱신 stream이 두 이벤트를 기다리게 하면 안전하다.", "followup": "W의 새 버전을 다른 버퍼에 쓴다면 두 의존성 중 무엇을 완화할 수 있으며 얼마의 저장 공간이 필요할까?", "ref": "N1"}, {"id": "I16", "unit": "레이어 성능 검증", "title": "사라진 캐시 재사용", "prompt": "생산 커널이 중간값을 기록한 직후 소비 커널이 읽는다. 일반 실행에서는 연달아 실행할 때 소비 커널이 빨라지지만, Nsight Compute의 캐시를 비우는 kernel replay에서는 이 차이가 사라진다. L2 재사용 가설을 검토할 다음 단계로 가장 적절한 것은 무엇일까?", "choices": ["일반 실행 시간과 NCU 측정 시간의 차이를 L2가 절약한 시간으로 간주한다.", "선행 작업을 재현하고 캐시 제어별 카운터와 별도 일반 실행 시간을 비교한다.", "생산 커널을 제거하고 초기화되지 않은 버퍼에서 읽는 시간을 잰다.", "replay 횟수를 늘려 캐시가 비워진 결과의 평균을 구한다."], "answer": 1, "hint": "측정 과정에서 어떤 실행 조건이 바뀌었는지부터 분리하자.", "explain": "재실행 사이에 캐시를 비우면 생산자가 남긴 데이터의 효과가 사라질 수 있다. 결정적으로 재현되는 application replay에서 캐시 제어를 바꿔 L2 적중과 DRAM 읽기를 확인한다. 시간은 같은 입력의 별도 일반 실행에서 잰다.", "followup": "캐시 재사용 대신 GPU 클록 변화가 원인일 수 있다면 실험 순서와 기록 항목을 어떻게 정할까?", "ref": "N6"}, {"id": "I17", "unit": "레이어 성능 검증", "title": "전치 비용을 회수하는 시점", "prompt": "고정된 가중치를 여러 번 쓰는 선형층의 가상 시간 모형이다. 원래 배치는 호출당 26 μs, 미리 전치한 배치는 호출당 20 μs가 걸린다. 전치에 처음 한 번 42 μs가 들고 다른 구간과 겹치지 않는다. 전치한 배치의 총시간이 처음으로 더 짧아지는 호출 수는?", "choices": ["6회", "7회", "9회", "8회"], "answer": 3, "hint": "n번 호출한 두 경우의 총시간을 쓰고, 같은 시간이 되는 경우를 제외하자.", "explain": "42 + 20n \u003c 26n이면 n > 7이다. 7회에서는 두 방식 모두 182 μs로 같고, 8회에서는 202 μs와 208 μs로 전치한 배치가 앞선다. 호출당 시간만 비교하면 준비 비용을 놓친다.", "followup": "학습 중 가중치가 4회 호출마다 갱신되어 매번 다시 전치해야 한다면 같은 결론이 성립할까?", "ref": "N8"}, {"id": "A01", "unit": "모델의 임계 경로", "title": "목표 지연에서 역산하기", "prompt": "한 요청의 직렬 실행 시간은 40 ms다. 그중 여러 층에서 반복되는 연산이 합계 24 ms를 차지한다. 이 연산을 가속하면 요청마다 형식 변환 3 ms가 한 번 추가된다. 나머지 시간은 그대로일 때 전체를 25 ms 이하로 만드는 최소 가속 배수는?", "numeric": true, "suffix": "배", "answer": 4, "hint": "바뀌지 않는 구간과 새로 생긴 비용을 목표 시간에서 먼저 빼 보자.", "explain": "가속 대상에 허용된 시간은 25 − (40 − 24) − 3 = 6 ms다. 따라서 24 / 6 = 4배가 필요하다. 전체 시간의 비율 40 / 25를 커널의 목표로 쓰면 고정 비용을 놓친다.", "followup": "형식 변환이 다른 층과 겹친다는 주장을 어떤 타임라인으로 확인할까?", "ref": "T5"}, {"id": "A02", "unit": "모델의 임계 경로", "title": "가속 후 병목이 옮겨가는 순간", "prompt": "전처리 2 ms 후 두 분기 X와 Y가 동시에 시작해 각각 9 ms와 6 ms 동안 실행된다. 두 분기가 모두 끝나야 후처리 2 ms를 시작한다. 간섭 없이 X만 두 배 빨라지면 전체 지연은 얼마나 줄어드는가?", "choices": ["1.5 ms", "4.5 ms", "3 ms", "6 ms"], "answer": 2, "hint": "합류 지점의 출발 시각을 가속 전과 후에 각각 구하자.", "explain": "기존 시간은 2 + max(9, 6) + 2 = 13 ms다. 가속 후에는 Y가 더 늦게 끝나므로 2 + max(4.5, 6) + 2 = 10 ms다. X에서 절약한 4.5 ms 중 3 ms만 전체 지연 감소로 이어진다.", "followup": "X를 더 가속해도 지연이 그대로라면 Y의 어떤 구간을 먼저 조사할까?", "ref": "T6"}, {"id": "A03", "unit": "모델의 임계 경로", "title": "최적화 예산을 어디에 쓸까?", "prompt": "직렬 모델이 요청당 인코더를 한 번 12 ms, 반복 블록을 20회 각 1 ms, 출력부를 한 번 4 ms 실행한다. 아래 변경 중 하나만 적용할 수 있고 품질과 나머지 시간은 같다. 전체 지연이 가장 짧은 선택은?", "choices": ["반복 블록을 2배 가속하고 반복마다 0.15 ms를 추가한다.", "인코더를 3배 가속하고 요청마다 2 ms를 추가한다.", "출력부를 4배 가속하고 추가 비용은 없다.", "반복 블록을 1.5배 가속하고 추가 비용은 없다."], "answer": 0, "hint": "요청 전체에서 순수하게 줄어드는 시간을 구하자. 추가 비용이 몇 번 발생하는지 확인한다.", "explain": "반복 블록을 두 배 가속하면 20 × (1 − 0.5 − 0.15) = 7 ms를 절약한다. 나머지 후보의 절감량은 순서대로 6 ms, 3 ms, 약 6.67 ms다. 호출별 가속 배수가 가장 큰 출력부는 원래 비중이 작다.", "followup": "입력마다 반복 횟수가 달라질 때 인코더 최적화가 유리해지는 경계를 어떻게 구할까?", "ref": "T5"}, {"id": "A04", "unit": "메모리 예산과 배치", "title": "서로 다른 시점의 최대 사용량", "prompt": "가용 용량 24 GiB 중 가중치와 고정 버퍼가 16 GiB다. 요청마다 128 MiB 상태가 두 단계 내내 남는다. 1단계에서는 요청당 256 MiB를 추가로 쓰고 해제한다. 2단계에서는 요청당 128 MiB와 배치 전체에 4 GiB를 추가로 쓴다. 단계 간 메모리를 즉시 재사용하고 단편화가 없다면 최대 배치 크기는? 1 GiB = 1,024 MiB다.", "numeric": true, "suffix": "개", "answer": 16, "hint": "각 단계에서 동시에 살아 있는 버퍼만 모아 두 개의 용량 부등식을 세우자.", "explain": "고정분을 빼면 8,192 MiB다. 1단계 한도는 ⌊8,192 / 384⌋ = 21개, 2단계 한도는 (8,192 − 4,096) / 256 = 16개다. 두 단계 모두 통과해야 하므로 16개다. 이미 해제한 버퍼를 다음 단계에 더하면 용량을 과소평가한다.", "followup": "버퍼 해제가 비동기라면 실제 최대 사용량이 이 계산을 초과하는지 어떻게 확인할까?", "ref": "N1"}, {"id": "A05", "unit": "메모리 예산과 배치", "title": "패딩과 배치 시작 비용", "prompt": "길이 16, 20, 60, 64인 요청 네 개를 모두 끝내는 시간을 최소화한다. 각 배치의 요청은 최장 길이에 맞춰 패딩한다. 배치 시간은 30 μs + 패딩을 포함한 총 토큰 수 × 1 μs이고 배치는 직렬로 실행한다. 다음 중 가장 빠른 분할은?", "choices": ["네 요청을 한 배치로 실행", "각 요청을 따로 실행", "길이 16과 64, 20과 60을 각각 묶어 실행", "길이 16과 20, 60과 64를 각각 묶어 실행"], "answer": 3, "hint": "한 묶음의 처리 토큰 수는 그 묶음의 요청 수와 최대 길이의 곱이다.", "explain": "비슷한 길이끼리 묶으면 2 × 30 + 2 × 20 + 2 × 64 = 228 μs다. 한 배치는 286 μs, 개별 실행은 280 μs, 길이가 먼 쌍은 308 μs다. 패딩만 최소화하면 배치 시작 비용을 네 번 치른다.", "followup": "도착 순서가 다를 때 비슷한 길이끼리 묶기 위해 기다리는 시간은 어떤 지표에 반영해야 할까?", "ref": "P5"}, {"id": "A06", "unit": "메모리 예산과 배치", "title": "대기 시간을 포함한 처리량", "prompt": "배치 크기 1, 2, 4, 8에서 배치 실행 시간은 각각 4, 6, 9, 15 ms다. 각 배치에서 가장 오래 기다린 요청의 실행 전 대기 시간은 각각 0, 1, 5, 7 ms다. 배치 안의 모든 요청은 동시에 끝난다. 모든 요청이 도착 후 12 ms 안에 끝나야 한다. 이 제약을 지키면서 실행 중 처리량인 배치 크기 / 실행 시간을 최대화하는 크기는?", "choices": ["1개", "2개", "4개", "8개"], "answer": 1, "hint": "각 배치가 지연 한도를 만족하는지 먼저 거르고 남은 후보의 처리량을 비교하자.", "explain": "최대 응답 시간은 각각 4, 7, 14, 22 ms다. 후보 1과 2의 실행 중 처리량은 각각 250개/s와 약 333개/s다. 4개 묶음은 실행만 9 ms여서 통과할 듯 보이지만 대기를 포함하면 한도를 넘는다.", "followup": "실제 요청 도착 기록으로 이 정책을 평가할 때 처리량 외에 어떤 지연 분포를 보고할까?", "ref": "P4"}, {"id": "A07", "unit": "반복 실행과 스케줄링", "title": "파이프라인의 첫 배치와 마지막 배치", "prompt": "다섯 배치를 각각 입력 전송 3 ms, 계산 7 ms, 출력 전송 2 ms 순으로 처리한다. 세 단계는 서로 다른 전용 자원에서 동시에 실행할 수 있다. 각 자원은 한 번에 한 배치만 처리한다. 버퍼는 충분하고 모든 입력이 처음부터 준비돼 있다. 첫 입력 전송 시작부터 마지막 출력 전송 종료까지의 최소 시간은?", "choices": ["35 ms", "40 ms", "48 ms", "60 ms"], "answer": 1, "hint": "첫 배치가 완료되는 시각과 이후 배치가 완료되는 간격을 따로 구하자.", "explain": "첫 배치는 3 + 7 + 2 = 12 ms가 걸린다. 계산 자원이 가장 느려 이후 7 ms마다 한 배치가 끝난다. 총 12 + 4 × 7 = 40 ms다. 35 ms는 계산 자원이 일한 시간만 센 값이다.", "followup": "전송과 계산이 실제로 겹쳤는지 확인할 때 Nsight Systems의 어떤 구간들을 대조할까?", "ref": "N7"}, {"id": "A08", "unit": "반복 실행과 스케줄링", "title": "CUDA Graph로 이득을 보는 첫 반복 수", "prompt": "같은 연산 흐름을 N회 반복한다. 일반 실행은 회당 12 μs다. CUDA Graph는 최초 준비에 96 μs, 이후 첫 회를 포함해 재생 한 번에 9 μs가 든다. 모두 직렬 시간이며 다른 비용은 같다. 준비를 포함한 Graph 실행이 일반 실행보다 엄격히 빨라지는 최소 N은?", "numeric": true, "suffix": "회", "answer": 33, "hint": "한 회마다 절약하는 시간으로 준비 비용을 나눈 값에서 두 구현의 총시간을 비교해 보자.", "explain": "96 + 9N \u003c 12N이려면 N > 32여야 한다. 32회에서는 두 방식 모두 384 μs다. 33회부터 Graph가 앞선다. 준비 시간을 제외하고 재생 시간만 비교하면 짧은 요청의 손해를 놓친다.", "followup": "입력 크기가 바뀌어 그래프를 다시 만들어야 한다면 어떤 재사용 횟수를 기록할까?", "ref": "N1"}, {"id": "A09", "unit": "반복 실행과 스케줄링", "title": "반복 사이에 무엇을 겹칠 수 있을까?", "prompt": "각 단계 t에서 미리 주어진 입력 xₜ로 uₜ = P(xₜ)를 만들고, 직전 상태와 결합해 sₜ = F(sₜ₋₁, uₜ)를 계산한다. F는 일반적인 비선형 함수다. P와 F는 부수 효과가 없으며 각 u를 보관할 공간이 충분하다. 원래의 모든 상태 값을 보존하는 스케줄은?", "choices": ["F의 모든 호출에 s₀를 넣어 시간 축을 병렬화한다.", "P와 F를 별도 stream에 넣고 각 F를 입력 준비 전에 바로 시작한다.", "인접한 두 F의 순서를 맞바꿔 P가 끝난 순서대로 상태를 만든다.", "F가 sₜ를 만드는 동안 P가 uₜ₊₁을 준비하고, 다음 F는 두 결과를 기다린다."], "answer": 3, "hint": "다음 단계의 준비 연산과 상태 갱신이 각각 어떤 값을 읽는지 확인하자.", "explain": "P(xₜ₊₁)는 sₜ에 의존하지 않아 F의 현재 호출과 겹칠 수 있다. F의 다음 호출은 sₜ와 uₜ₊₁이 모두 준비된 뒤 실행해야 한다. 서로 다른 stream을 사용해도 이 의존성을 직접 지켜야 한다.", "followup": "겹친 실행이 단독 실행보다 오히려 느려졌다면 어떤 자원 경합을 의심하고 어떻게 분리할까?", "ref": "N1"}, {"id": "A10", "unit": "측정과 원인 판별", "title": "두 스트림을 한 구간으로 재기", "prompt": "하나의 모델 호출이 서로 다른 두 non-blocking CUDA stream에 작업을 낸다. 이전 작업은 모두 끝났고 다른 GPU 작업은 없다. CUDA Events로 첫 작업 직전부터 두 stream의 작업이 모두 끝날 때까지의 GPU 경과 시간을 재려 한다. 두 작업의 중첩 가능성을 유지하는 방법은?", "choices": ["기준 stream에 시작 이벤트를 기록하고 두 stream이 이를 기다리게 한다. 기준 stream이 양쪽의 완료 이벤트를 기다린 뒤 종료 이벤트를 기록하고 동기화한다.", "각 stream에서 시작과 끝을 기록하고 두 경과 시간을 합산한다.", "두 stream에 작업을 제출한 직후 기준 stream에 종료 이벤트를 기록한다. stream 사이의 대기는 생략한다.", "첫 stream의 완료를 CPU에서 확인한 뒤 둘째 stream의 작업을 제출하고 전체 경과 시간을 잰다."], "answer": 0, "hint": "시작 지점에서 두 갈래로 나누고 끝에서 다시 합칠 때 필요한 의존성을 그려 보자.", "explain": "공통 시작 이벤트와 양쪽 완료 이벤트를 이용하면 작업끼리는 겹칠 수 있고 종료 시각은 두 작업을 모두 포함한다. 개별 시간 합은 겹친 구간을 중복 계산한다. 제출 직후의 종료 이벤트는 다른 stream의 완료를 보장하지 않는다.", "followup": "이 측정과 사용자가 체감하는 응답 시간이 크게 다르다면 CPU 쪽에 어떤 시간 경계를 추가할까?", "ref": "N8"}, {"id": "A11", "unit": "측정과 원인 판별", "title": "함께 실행할 때만 느려지는 모델", "prompt": "같은 GPU에서 모델 X를 단독 실행하면 요청당 6 ms, 모델 Y와 함께 실행하면 10 ms가 걸린다. 장치 전체의 메모리 사용률도 높아졌다. X가 느려진 주된 원인이 DRAM 대역폭 경쟁이라는 가설을 가장 잘 시험하는 방법은?", "choices": ["두 모델의 실행 구간이 겹치는지 확인한 뒤 전체 메모리 사용률과 X의 지연 사이 상관계수만 구한다.", "Y를 중단하고 X의 지연이 6 ms로 회복되면 대역폭 경쟁이 주원인이라고 판단한다.", "X를 고정하고 자원 점유와 중첩 시간을 맞춘 메모리 중심 부하와 연산 중심 부하를 각각 함께 실행해 X의 지연 변화를 비교한다.", "두 모델을 함께 실행한 시간을 단독 실행 시간의 합과 비교해 절약한 시간을 대역폭 경쟁 비용으로 본다."], "answer": 2, "hint": "Y를 끄면 메모리 대역폭 외에 어떤 자원도 동시에 여유가 생길까?", "explain": "동시 실행에서는 상주 슬롯과 연산 파이프, 캐시도 경쟁할 수 있다. 경쟁 부하의 종류와 세기를 바꾸고 실제 중첩과 DRAM 처리율, X의 지연을 함께 본다. 메모리 중심 부하에서만 지연이 더 크게 늘면 가설을 지지한다. 캐시 오염 같은 대안은 추가로 확인해야 한다.", "followup": "L2 캐시 용량 경쟁과 DRAM 대역폭 경쟁이 서로 다른 결과를 예측하도록 어떤 대조군을 추가할까?", "ref": "P7"}, {"id": "A12", "unit": "측정과 원인 판별", "title": "커널별 배속의 평균이 위험한 이유", "prompt": "동일한 요청 100개를 순서대로 실행한다. 짧은 요청 90개는 각각 2 ms에서 1 ms로, 긴 요청 10개는 각각 40 ms에서 50 ms로 바뀌었다. 중첩과 추가 대기 시간은 없다. 변경 전후 총시간을 비교한 결론은?", "choices": ["짧은 요청이 90%라서 총시간도 거의 절반이 된다.", "총시간이 580 ms에서 590 ms로 늘어난다.", "총시간이 590 ms에서 580 ms로 줄어든다.", "요청 수가 같으므로 총시간은 변하지 않는다."], "answer": 1, "hint": "각 유형의 요청당 변화량에 해당 요청 수를 곱해 보자.", "explain": "짧은 요청에서는 90 ms를 아꼈지만 긴 요청에서 100 ms를 더 썼다. 전체는 10 ms 늘었다. 유형별 배속을 요청 수로 가중 평균하면 각 요청이 원래 차지하던 시간이 빠진다.", "followup": "긴 요청의 비중이 어느 수준을 넘으면 변경안이 손해로 바뀔지 예측하고 어떻게 검증할까?", "ref": "T5"}, {"id": "A13", "unit": "예측 모델과 연구 검증", "title": "모델 전체의 Roofline이 놓친 의존성", "prompt": "모델의 두 구간이 겹치지 않고 순서대로 실행된다. 구간별로 연산과 전송은 완전히 겹칠 수 있다. 같은 하드웨어 상한을 적용했을 때 첫 구간의 연산·전송 하한은 각각 8 ms와 2 ms, 둘째 구간은 2 ms와 8 ms다. 주어진 조건에서 가장 강하게 보장할 수 있는 전체 시간 하한은?", "choices": ["8 ms", "10 ms", "16 ms", "20 ms"], "answer": 2, "hint": "어느 범위에서 max를 취하고 어느 범위에서 시간을 합칠 수 있는가?", "explain": "순차 구간별 하한을 구한 뒤 합치면 max(8, 2) + max(2, 8) = 16 ms다. 모델 전체를 하나로 합친 10 ms 하한은 구간 사이에도 중첩을 허용해 더 느슨하다. 20 ms는 구간 안의 중첩까지 배제해야 얻을 수 있다.", "followup": "구간 경계를 없애려는 fusion이 이 하한을 바꾸려면 어떤 의존성이나 데이터 이동이 달라져야 할까?", "ref": "T1"}, {"id": "A14", "unit": "예측 모델과 연구 검증", "title": "GPU 밖에서 기다리는 요청 수", "prompt": "추론 서비스가 안정된 상태에서 초당 평균 1,500개의 요청을 완료한다. 각 요청은 대기열을 한 번 지난 뒤 GPU에서 처리된다. 도착부터 완료까지 평균 20 ms이고 그중 GPU 처리 구간은 평균 8 ms다. 다른 단계와 요청 이탈은 없다. 임의 시점에 대기열에만 있는 요청 수의 시간 평균은?", "numeric": true, "suffix": "개", "answer": 18, "hint": "대기열만 경계로 삼아 평균 체류 시간을 초 단위로 환산한 뒤 Little의 법칙을 적용한다.", "explain": "대기열의 평균 체류 시간은 20 − 8 = 12 ms다. 평균 요청 수는 1,500 × 0.012 = 18개다. 전체 응답 시간을 쓰면 GPU에서 처리 중인 요청까지 포함해 30개가 된다.", "followup": "처리량은 유지되는데 평균 응답 시간이 늘었다면 대기 단계와 GPU 단계 중 어디가 변했는지 어떻게 구분할까?", "ref": "T4"}, {"id": "A15", "unit": "예측 모델과 연구 검증", "title": "새 실행 방식의 효과를 분리하기", "prompt": "새로운 모델 실행 방식이 중간 텐서의 저장을 줄여 응답 시간을 단축한다고 주장한다. 초기 실험에서는 기준 구현보다 작은 타일을 쓰고 입력 크기 세 개에서만 튜닝했다. 같은 출력과 정확도 조건을 통과한 뒤 이 주장을 가장 설득력 있게 검증하는 계획은?", "choices": ["두 방식에 같은 튜닝 예산을 주고 공통 타일에서도 비교한다. 보류한 입력에서 계층별 전송량과 전체 응답 시간을 함께 측정한다.", "새 방식의 최적 타일과 기존 방식의 기본 타일을 고정한다. 입력 범위를 넓히고 전체 응답 시간의 신뢰구간을 좁힌다.", "두 방식의 타일을 같게 맞추고 튜닝한 세 입력에서 DRAM 전송량만 잰다. 전송량의 감소율로 전체 가속률을 산출한다.", "두 방식을 독립적으로 튜닝하고 가장 빠른 커널끼리 비교한다. 각 입력에서 줄어든 커널 시간의 합을 전체 이득으로 보고한다."], "answer": 0, "hint": "타일 변경과 실행 방식 변경의 효과를 어떻게 구분할까? 튜닝에 쓰지 않은 문제에서도 같은 설명이 통하는가?", "explain": "공통 타일 실험은 타일 변화의 영향을 분리하고, 같은 튜닝 예산은 양쪽이 얻을 수 있는 실용적 성능을 비교한다. 보류한 입력에서 전송량과 전체 시간을 함께 봐야 비용 감소가 실제 이득으로 이어지는 범위를 판단할 수 있다.", "followup": "중간 텐서의 저장량이 줄었지만 전체 응답 시간이 그대로인 반례를 발견했다면 어떤 대안 가설을 먼저 검증할까?", "ref": "N4"}], "briefs": {"B01": {"idea": "워프의 각 스레드가 차지하는 자리를 lane이라고 한다. 한 번의 메모리 명령에서 여러 lane이 같은 32 B 구간(sector)을 읽으면 요청을 묶을 수 있다.", "rule": "FP32 원소 i의 주소는 시작 주소 + 4i다. 각 주소를 32로 나눈 몫을 적고 워프 안에서 서로 다른 번호를 센다.", "watch": "시작 주소가 구간 경계에서 벗어나면 같은 수의 원소도 더 많은 구간에 걸칠 수 있다. 다른 워프가 읽은 값은 캐시에 남을 수도 있다."}, "B04": {"idea": "한 블록의 스레드는 번호 순으로 32개씩 워프를 이룬다. 워프 안에서 분기 경로가 갈리면 한 경로를 실행할 때 일부 lane이 쉬게 된다.", "rule": "워프별로 실제 참여하는 lane을 표시하자. 스케줄러에서는 상주한 워프(active), 다음 명령을 낼 수 있는 워프(eligible), 실제로 선택된 워프(issued)를 차례로 구분한다.", "watch": "마지막 워프의 빈자리를 다른 블록의 스레드로 채울 수 없다. 서로 다른 워프가 다른 경로를 택해도 각 워프 내부는 같은 경로를 따를 수 있다."}, "B07": {"idea": "SM은 블록을 받아들일 때 해당 블록의 워프 슬롯과 레지스터, 공유 메모리를 확보한다. 자원 하나라도 부족하면 다음 블록은 기다려야 한다.", "rule": "자원별로 한 SM의 용량을 블록당 사용량으로 나누고 내림한다. 가장 작은 허용 블록 수로 상주 워프를 구해 SM의 최대 워프 수와 비교한다.", "watch": "이론 점유율은 동시에 머무를 수 있는 워프의 비율이다. 실제 발행률과 실행 시간에 미치는 영향은 다른 조건을 고정하고 측정해야 한다."}, "B10": {"idea": "여러 값을 하나로 합치는 reduction에서 두 부분합을 결합할 때마다 남은 값의 개수가 하나씩 줄어든다. 입력을 공유하지 않는 덧셈끼리는 동시에 진행할 수 있다.", "rule": "트리의 층마다 덧셈 개수와 남은 값의 수를 적는다. 모든 층의 덧셈을 더하면 작업량을, 한 입력에서 결과까지 가장 긴 경로를 따라가면 의존 깊이를 얻는다.", "watch": "서로 다른 워프가 공유 메모리로 부분합을 주고받을 때는 값을 쓰는 쪽과 읽는 쪽을 모두 포함하는 동기화 범위가 필요하다."}, "B13": {"idea": "공유 메모리는 여러 뱅크(bank)를 통해 동시에 데이터를 공급한다. 같은 뱅크에 속한 서로 다른 주소를 여러 lane이 한꺼번에 읽을 때 충돌이 생길 수 있다.", "rule": "행 우선 배열의 word 번호는 행 번호 × 물리적 행 길이 + 열 번호다. 32비트 word 번호를 32로 나눈 나머지별로 서로 다른 word를 모은다.", "watch": "같은 원소를 함께 읽으면 하나의 값을 여러 lane에 전달할 수 있다. 행 끝의 여백은 유효한 열 수를 유지하면서 다음 행의 시작 뱅크를 바꾼다."}, "B16": {"idea": "행렬곱에서 한 블록이 맡는 출력 조각을 타일(tile)이라고 한다. 출력 타일의 행 범위는 왼쪽 입력에서 읽을 행을, 열 범위는 오른쪽 입력에서 읽을 열을 정한다.", "rule": "출력의 두 축에서 각각 필요한 타일 수를 올림해 구하고 곱한다. 블록을 동시에 상주할 수 있는 수만큼 묶으면 웨이브별 빈자리를 볼 수 있다.", "watch": "가장자리의 작은 타일도 블록을 차지한다. 타일을 키워 중복 읽기를 줄여도 동시에 실행할 블록이 부족해질 수 있다."}, "I01": {"idea": "선형층은 여러 입력 벡터에 같은 가중치를 적용한다. 입력 벡터를 행으로 쌓아 행렬곱으로 처리하면 한 번 읽은 가중치를 다른 행에서도 쓸 기회가 생긴다.", "rule": "원소 수에 자료형 크기를 곱해 입력과 출력 바이트를 센다. 산술 강도는 FLOPs ÷ 이동 바이트이고 Roofline 상한은 연산 상한과 대역폭 × 산술 강도 중 작은 값이다.", "watch": "FP16은 원소당 2 B다. 같은 가중치를 쓴다는 사실만으로 실제 GPU가 이를 DRAM에서 한 번만 읽는다고 보장할 수 없다."}, "I04": {"idea": "LayerNorm은 정규화할 축을 따라 모은 원소마다 공통 평균과 분산을 쓴다. 나머지 축의 인덱스가 달라지면 새 통계량이 필요하다.", "rule": "조각 크기가 다르면 각 조각의 합과 제곱합을 전체 원소 수로 나눠 E[x]와 E[x²]를 구한다. 수학적으로 분산은 E[x²] − E[x]²다.", "watch": "조각별 평균의 단순 평균은 큰 조각의 비중을 놓친다. 통계량을 구한 뒤 원래 입력을 다시 읽어야 하는지도 살펴보자."}, "I07": {"idea": "Attention에서는 각 query와 key 쌍에 점수 하나가 생긴다. Softmax는 각 점수에서 행 최댓값 m을 뺀 뒤 지수화해 큰 수의 범위를 줄인다.", "rule": "기준이 m에서 m′으로 바뀌면 exp(s−m′) = exp(s−m) × exp(m−m′)다. 새 점수를 더하기 전에 기존 합들이 어느 기준을 따르는지 확인하자.", "watch": "점수 행렬의 두 축은 query와 key의 개수다. 최종 가중합만 필요한 경우와 모든 확률을 출력해야 하는 경우의 저장 조건은 다르다."}, "I10": {"idea": "앞 커널이 만든 중간값을 뒤 커널이 즉시 소비하면 두 커널을 결합해 전역 메모리 접근을 줄일 수 있다. 어느 접근이 사라지는지는 그 값을 필요로 하는 다른 연산에 달려 있다.", "rule": "중간값마다 최초 생성부터 마지막 사용까지 경로를 그린다. 결합 전후에 남은 전역 쓰기와 읽기 횟수의 차이에 텐서 바이트를 곱한다.", "watch": "중간값을 오래 유지하면 레지스터가 부족해 일부 값을 다른 메모리에 내보낼 수 있다. 이 현상(spill)은 local memory 요청 증가만으로 확정하기 어렵다."}, "I13": {"idea": "여러 입력이 한 가중치를 공유하면 각 입력에서 생긴 기울기 기여분을 모아야 한다. 역전파의 다른 경로에서는 아직 순전파 당시의 가중치를 읽고 있을 수 있다.", "rule": "출력 원소 하나의 식을 인덱스로 적고 특정 가중치 원소가 어디에 등장하는지 추적한다. 동시에 보관하는 부분 기울기는 버퍼별로 크기를 센다.", "watch": "제자리 갱신 전에는 새 값 계산에 필요한 데이터와 기존 값을 마지막으로 읽는 작업을 모두 확인하자. 서로 다른 stream의 제출 순서만으로 완료 순서를 알 수 없다."}, "I16": {"idea": "한 레이어를 단독으로 측정할 때와 앞 레이어 직후에 실행할 때는 캐시 상태가 다를 수 있다. 반복 사용을 위해 한 번만 지불하는 준비 비용도 구분해야 한다.", "rule": "실행 조건을 맞춘 뒤 총시간을 초기 준비 비용 + 반복 횟수 × 회당 비용으로 세운다. 두 방식의 우열이 바뀌는 지점 양쪽에서 비교한다.", "watch": "프로파일러가 카운터를 더 모으려고 실행을 반복하는 replay 과정에서 캐시를 초기화하면 평소의 재사용 조건이 달라진다."}, "A01": {"idea": "한 요청의 완료 시각을 결정하는 가장 긴 의존 경로를 임계 경로(critical path)라고 한다. 현재 가장 긴 경로를 줄이면 다른 경로가 완료 시각을 결정할 수 있다.", "rule": "직렬 구간은 고정 시간 + 가속 대상 시간 ÷ 가속 배수 + 추가 비용으로 다시 센다. 동시에 시작한 독립 분기들이 합류할 때는 가장 늦은 완료 시각을 쓴다.", "watch": "한 번의 호출에서 절약한 시간과 요청 전체에서 절약한 시간을 구분한다. 변환 비용을 요청마다 내는지 반복마다 내는지도 확인하자."}, "A04": {"idea": "배치로 요청을 묶으면 시작 비용을 나눠 낼 수 있지만 길이를 맞추는 패딩과 대기 시간이 늘 수 있다. 메모리에는 공유되는 버퍼와 요청마다 필요한 버퍼가 섞여 있다.", "rule": "단계별로 공유 용량 + 요청 수 × 요청당 용량을 계산해 최대치를 확인한다. 패딩을 쓰면 배치가 처리하는 길이의 합은 요청 수 × 최장 길이다.", "watch": "함께 살아 있지 않은 버퍼는 재사용 가능 여부를 확인한다. 요청 지연 한도에는 도착 후 실행을 기다린 시간까지 포함한다."}, "A07": {"idea": "반복 작업을 겹쳐 처리하는 파이프라인에서는 첫 결과가 나오는 시간과 이후 결과가 나오는 간격이 다르다. CUDA Graph는 반복할 실행 흐름을 미리 준비해 제출 비용을 줄일 수 있다.", "rule": "각 작업은 필요한 입력이 모두 도착하고 담당 자원이 비는 시점부터 시작한다. 반복 비용을 비교할 때는 한 번만 드는 준비 시간도 더한다.", "watch": "서로 다른 stream에 작업을 놓아도 앞 단계가 만든 상태를 읽는 의존성은 남는다. 실제로 겹칠 수 있는 구간은 읽고 쓰는 값부터 확인하자."}, "A10": {"idea": "CUDA 호출을 CPU가 제출한 시각과 GPU가 완료한 시각은 다르다. CUDA Event는 해당 stream에서 앞선 작업들이 끝난 지점을 기록한다.", "rule": "측정 구간에 포함할 모든 작업을 시간축에 그린다. 직렬 실행은 유형별 횟수 × 소요 시간을 합치고, 겹치는 구간은 중복해서 세지 않는다.", "watch": "프로파일러가 같은 작업을 다시 실행하거나 캐시를 비우면 일반 실행의 조건이 바뀔 수 있다. 수집 경로가 다른 시간과 카운터를 비교할 때 설정을 확인하자."}, "A13": {"idea": "성능 예측은 분석 범위를 정하는 데서 시작한다. 한 구간의 연산과 전송이 겹칠 수 있는지, 대기열의 시작과 끝을 어디로 잡을지 먼저 표시하자.", "rule": "구간 시간은 연산 하한과 전송 하한 중 큰 값 이상이다. 안정된 계에서는 평균 체류 개수 = 초당 평균 통과량 × 평균 체류 시간(초)이다.", "watch": "측정값으로 예측 모델을 보정한 뒤에는 따로 남겨 둔 입력으로 검증하자. 실행 방식과 타일 크기를 함께 바꿨다면 각각의 영향을 분리해야 한다."}}, "resources": {"N1": ["CUDA Programming Guide", "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"], "N2": ["NVIDIA Ada GPU Architecture", "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"], "N3": ["Ada Tuning Guide", "https://docs.nvidia.com/cuda/ada-tuning-guide/index.html"], "N4": ["CUDA C++ Best Practices Guide", "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"], "N5": ["CUDA Runtime Occupancy API", "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__OCCUPANCY.html"], "N6": ["Nsight Compute Profiling Guide", "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html"], "N7": ["Nsight Systems User Guide", "https://docs.nvidia.com/nsight-systems/UserGuide/index.html"], "N8": ["CUDA Event Management", "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__EVENT.html"], "N9": ["Nsight Compute CLI", "https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html"], "N10": ["PTX ISA", "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html"], "N11": ["Hopper Tuning Guide", "https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html"], "T1": ["Roofline", "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html"], "T2": ["Hierarchical Roofline Performance Analysis for Deep Learning Applications", "https://arxiv.org/abs/2009.05257"], "T3": ["Minimizing Communication in Linear Algebra", "https://arxiv.org/abs/0905.2485"], "T4": ["A Proof for the Queuing Formula", "https://doi.org/10.1287/opre.9.3.383"], "T5": ["Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities", "https://doi.org/10.1145/1465482.1465560"], "T6": ["Scheduling Multithreaded Computations by Work Stealing", "https://perso.lisn.upsaclay.fr/cecile/ENSEIGNEMENT/IPAR/Exposes/cilk1.pdf"], "T7": ["Memory Access Scheduling", "https://www.cs.rice.edu/CS/Architecture/docs/rixner-isca00.pdf"], "T8": ["The I/O Complexity of Attention, or How Optimal is Flash Attention?", "https://arxiv.org/abs/2402.07443"], "K1": ["Matrix Multiplication Background", "https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/"], "K2": ["Efficient GEMM in CUDA", "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/efficient_gemm.html"], "K3": ["Matrix Multiplication", "https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html"], "A1": ["Attention Is All You Need", "https://arxiv.org/abs/1706.03762"], "A2": ["Online normalizer calculation for softmax", "https://arxiv.org/abs/1805.02867"], "A3": ["Layer Normalization", "https://arxiv.org/abs/1607.06450"], "A4": ["Denoising Diffusion Probabilistic Models", "https://arxiv.org/abs/2006.11239"], "A5": ["Flow Matching for Generative Modeling", "https://arxiv.org/abs/2210.02747"], "A6": ["π₀, A Vision-Language-Action Flow Model for General Robot Control", "https://arxiv.org/abs/2410.24164"], "A7": ["Mastering Diverse Domains through World Models", "https://arxiv.org/abs/2301.04104"], "P1": ["FlashAttention", "https://arxiv.org/abs/2205.14135"], "P2": ["FlashAttention-2", "https://arxiv.org/abs/2307.08691"], "P3": ["FlashAttention-3", "https://arxiv.org/abs/2407.08608"], "P4": ["Efficient Memory Management for Large Language Model Serving with PagedAttention", "https://arxiv.org/abs/2309.06180"], "P5": ["FlashInfer", "https://arxiv.org/abs/2501.01005"], "P6": ["Learning to (Learn at Test Time)", "https://proceedings.mlr.press/v267/sun25h.html"], "P7": ["Understanding GPU Resource Interference One Level Deeper", "https://fotstrt.github.io/files/2025-utilgpu.pdf"]}, "docs": {"LAB_01": "메모리 접근", "LAB_02": "GEMM 타일링", "METRICS": "RTX 4090 측정 기록", "CURRICULUM": "전체 커리큘럼", "MODELS": "수학 모델", "OPTIONAL": "응용 사례", "REFERENCES": "참고 자료"}};
+const el=id=>document.getElementById(id);
+let spaced=false;
+function render(){
+ const w=+el('warp').value, l=+el('lane').value;
+ const pos=i=>spaced?8*i+w:32*w+i;
+ const indices=new Set(Array.from({length:32},(_,i)=>pos(i)));
+ el('wn').textContent=w;el('ln').textContent=l;
+ el('a').setAttribute('aria-pressed',!spaced);el('b').setAttribute('aria-pressed',spaced);
+ el('count').textContent=new Set([...indices].map(i=>i>>3)).size;
+ let grid='';
+ for(let s=0;s<32;s++){
+ grid+='<div class="group"><span>'+String(s).padStart(2,'0')+'</span>';
+ for(let j=8*s;j<8*s+8;j++)grid+='<i title="X['+j+']" class="'+(j===pos(l)?'focus':indices.has(j)?'active':'')+'"></i>';
+ grid+='</div>';
+ }
+ el('map').innerHTML=grid;
+ el('address').textContent=(spaced?'8 × '+l+' + '+w:'32 × '+w+' + '+l)+' = '+pos(l)+'  →  X['+pos(l)+']  →  sector '+(pos(l)>>3);
+ el('info').textContent=spaced?'이웃한 lane의 주소가 32 B씩 떨어져 있어 각각 다른 sector를 읽습니다. Warp를 바꿔 같은 sector에서 어느 원소를 읽는지 살펴보세요.':'이웃한 8개 lane이 하나의 sector를 함께 읽습니다. B를 눌러 같은 32개 lane이 어디로 흩어지는지 비교해 보세요.';
+}
+el('a').onclick=()=>{spaced=false;render()};el('b').onclick=()=>{spaced=true;render()};
+el('warp').oninput=el('lane').oninput=render;
+el('reset').onclick=()=>{spaced=false;el('warp').value=el('lane').value=0;render()};
+
+render();
+// Keep drafts and grades in this browser. Only explicit AI requests use the network.
+function mountMentor(target,q=null){
+target.replaceChildren(document.querySelector('#mentor').content.cloneNode(true));
+const fields = {};
+for (const field of target.querySelectorAll('[id]')) {
+ fields[field.id] = field;
+ if(q) field.id = 'q-'+field.id;
+}
+const el=id=>fields[id];
+const draftKey='gpu-lab-note-'+(q?q.id:'01');
+const historyKey='gpu-lab-grades-'+(q?q.id:'01');
+if(q){
+ el('follow').textContent=q.followup;
+ el('lablink').hidden=true;
+}
+try{el('note').value=localStorage.getItem(draftKey)||''}catch{}
+el('note').oninput=()=>{try{localStorage.setItem(draftKey,el('note').value);el('saved').textContent='이 브라우저에 저장됨'}catch{el('saved').textContent='저장 불가 · 현재 탭에서만 유지됩니다'}};
+let attempts=[];
+try{attempts=JSON.parse(localStorage.getItem(historyKey)||'[]')}catch{}
+const labels=q?['문제 이해','정량 근거','실행 구조','인과 추론','검증 설계']:['주소 배치','정량 분석','메모리 계층','인과 추론','실험 설계'];
+const scoreOf=r=>labels.reduce((total,key)=>total+r.items[key].score,0);
+function addText(parent,tag,text){
+ const n=document.createElement(tag);
+ n.textContent=text;
+ parent.append(n);
+ return n;
+}
+function localCheck(){
+ const answer=el('note').value.trim();
+ const box=el('checks');
+ box.replaceChildren();
+ if(!answer){addText(box,'p','먼저 가설을 입력하세요.');return}
+ addText(box,'b','로컬 점검 · 표현의 포함 여부만 확인합니다.');
+ const tests=q?[
+ [/조건|가정|대상|경우|고정|입력/,'어떤 조건을 가정했나요?'],
+ [/[0-9]|계산|차이|비율|비교/,'정량적으로 비교할 기준을 정했나요?'],
+ [/GPU|SM|warp|메모리|계층|연산|병렬|실행|커널|전송|스케줄|경로|대기/i,'원인이 생기는 실행 지점을 설명했나요?'],
+ [/경우|라면|때문|반증|검증|달라|원인/,'어떤 관측이 예측을 반박할까요?'],
+ [/측정|비교|고정|통제|실험|NCU|nsight|events/i,'측정 방법과 대조군을 제시했나요?']
+ ]:[
+ [/warp|워프|레인|lane|stride|간격|연속/i,'lane별 주소가 어떻게 달라지는지 설명했나요?'],
+ [/[0-9]/,'단위와 계산 과정을 적었나요?'],
+ [/캐시|cache|L1|L2|재사용/i,'다른 warp가 같은 sector를 다시 요청할 가능성은요?'],
+ [/경우|조건|가정|만약|한계|반증|라면|때문|단정/,'어떤 관측이 가설을 뒤집을까요?'],
+ [/측정|비교|고정|통제|실험|NCU|nsight|events/i,'고정할 조건과 측정 지표를 정했나요?']
+ ];
+ tests.forEach(([pattern,q],i)=>addText(box,'p',(pattern.test(answer)?'표현 있음 · ':'확인 필요 · ')+labels[i]+' — '+q));
+}
+el('check').onclick=localCheck;
+el('note').addEventListener('input',()=>el('checks').replaceChildren());
+}
+const byId = Object.fromEntries(bank.map(q=>[q.id,q]));
+const courses = [
+ {id:'B',level:'초급',label:'커널',en:'KERNEL',copy:'한 워프의 주소부터 블록의 자원 배치까지 살펴봐요.'},
+ {id:'I',level:'중급',label:'레이어',en:'LAYER',copy:'연산을 연결하고 중간값의 이동 비용을 계산해요.'},
+ {id:'A',level:'고급',label:'모델',en:'MODEL',copy:'전체 실행 경로에서 병목을 찾고 가설을 검증해요.'}
+];
+for(const c of courses){
+ c.qs=bank.filter(q=>q.id.startsWith(c.id));
+ c.units=[...new Set(c.qs.map(q=>q.unit))].map(name=>c.qs.filter(q=>q.unit===name));
+}
+const courseOf=q=>courses.find(c=>q.id[0]===c.id);
+const svg=(body,box='0 0 24 24',cls='icon')=>`<svg class="${cls}" viewBox="${box}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const paths={
+ book:'M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21',
+ refresh:'M3 11A9 9 0 1 1 6 19M3 4V11H10M12 8V13L15 15',
+ stack:'M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17',
+ flask:'M8 2H16M10 2V9L3 19Q2 22 5 22H19Q22 22 21 19L14 9V2M7 14H17',
+ right:'M4 12H20M13 5L20 12L13 19',back:'M20 12H4M11 5L4 12L11 19',
+ tick:'M4 12L10 18L21 6',close:'M5 5L19 19M5 19L19 5',hint:'M9 21H15M10 17Q10 15 7 12A7 7 0 1 1 17 12Q14 15 14 17Z',
+ star:'M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8Z',
+ mark:'M6 3H18V21L12 17L6 21Z',
+ flame:'M13 1C4 9 16 11 6 8C-2 25 23 27 21 13C20 7 15 8 13 1Z',
+ bolt:'M14 1L3 14H10L9 23L21 9H14Z'
+};
+const icon=k=>svg(`<path d="${paths[k]}"/>`);
+for(const link of document.querySelectorAll('nav a')) link.insertAdjacentHTML('afterbegin',icon(link.dataset.icon));
+const esc=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const track=(a,b)=>`<div class="track" role="progressbar" aria-label="진도" aria-valuemin="0" aria-valuenow="${a}" aria-valuemax="${b}"><i style="width:${100*a/b}%"></i></div>`;
+
+// Original geometric course illustrations. Each uses the course's color palette.
+function art(id){
+ const lines=Array.from({length:5},(_,i)=>`<path d="M${-24+i*12} -47v-15 M${-24+i*12} 47v15 M-47 ${-24+i*12}h-15 M47 ${-24+i*12}h15"/>`).join('');
+ const face=`<g fill="#1a2946"><rect x="-20" y="-8" rx="5" width="9" height="16"/><rect x="11" y="-8" rx="5" width="9" height="16"/></g>
+ <path d="M-5 9Q0 15 5 9" stroke="#1a2946" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+ const chip=`<g transform="rotate(-10)"><g stroke="#178774" stroke-width="7" stroke-linecap="round">${lines}</g>
+ <rect x="-47" y="-41" width="94" height="94" rx="21" fill="#147568"/><rect x="-47" y="-47" width="94" height="94" rx="21" fill="#37cf9f"/>
+ <rect x="-36" y="-37" width="72" height="72" rx="15" fill="#a6f7d8"/><path d="M-30 -23Q-30 -31 -21 -31H-11" stroke="#fff" fill="none" stroke-width="5" stroke-linecap="round"/>${face}</g>`;
+ const stack=['#255ac4','#438aff','#91cbff'].map((color,j)=>`<g transform="translate(0 ${27-j*27})"><path d="M-59 1V12Q-59 17 -53 20L-7 41Q0 44 7 41L53 20Q59 17 59 12V1Z" fill="#2148a9"/><path d="M-54 -6L-7 -27Q0 -30 7 -27L54 -6Q65 0 54 6L7 27Q0 30 -7 27L-54 6Q-65 0 -54 -6" fill="${color}"/></g>`).join('')+`<g transform="translate(0 -28) scale(.91 .86)">${face}</g>`;
+ const graph=`<g stroke="#8852ca" fill="none" stroke-width="6" stroke-linejoin="round"><path d="M0 -48L-60 23L0 53L60 23Z M-60 23L0 -3L60 23M0 -48V53"/></g>`+[[0,-48],[-60,23],[0,53],[60,23]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle cy="4" r="16" fill="#6438a7"/><circle r="16" fill="#ad79fc"/><circle cx="-4" cy="-6" r="4" fill="#eedfff"/></g>`).join('')+
+ `<circle cy="3" r="34" fill="#7843c5"/><circle cy="-3" r="34" fill="#caa5ff"/><g transform="translate(0 -3) scale(.9)">${face}</g>`;
+ return svg(`<g transform="translate(150 85)"><ellipse cy="77" rx="65" ry="7" fill="currentColor" opacity=".14"/>
+ <path d="M-104 -35h24m-12 -12v24m168 -23h14m-7 -7v14m6 65h20m-10 -10v20" stroke="currentColor" opacity=".55" stroke-width="4" stroke-linecap="round"/>
+ <g fill="currentColor" opacity=".37"><circle cx="-86" cy="42" r="5"/><circle cx="106" cy="-12" r="4"/></g>${id==='B'?chip:id==='I'?stack:graph}</g>`,'0 0 300 175','art');
+}
+const storageKey='gpu-lab-study-1';
+const empty=()=>({items:{},days:{},last:null});
+let state=empty();
+function warn(){
+ el('notice').hidden=false;
+ el('notice').textContent='이 브라우저에서는 진도를 저장하지 못했습니다. 탭을 닫기 전에 학습 기록을 내려받으세요.';
+}
+function loadProgress(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(saved?.items&&saved.days) state=saved;
+ }catch{warn()}
+}
+loadProgress();
+function persist(){
+ try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{warn()}
+}
+const item=q=>state.items[q.id]||{};
+const done=q=>!!item(q).ok;
+const wrong=q=>item(q).ok===false;
+const count=qs=>qs.filter(done).length;
+const stars=()=>bank.filter(q=>item(q).star);
+function dayKey(offset=0){
+ const date=new Date();
+ date.setDate(date.getDate()+offset);
+ return [date.getFullYear(),date.getMonth()+1,date.getDate()].join('-');
+}
+const today=()=>state.days[dayKey()]||[];
+function streak(){
+ let n=0,i=today().length?0:-1;
+ while(state.days[dayKey(i--)]?.length)n++;
+ return n;
+}
+function header(){
+ el('points').innerHTML=icon('bolt')+bank.filter(q=>item(q).earned).length*10+' XP';
+ el('streak').innerHTML=icon('flame')+streak()+'일';
+}
+const startOf=qs=>qs.find(q=>!done(q))||qs[0];
+const screenNode=el('screen');
+const link=(to,label,cls='btn')=>`<a class="${cls}" href="#${to}">${label}</a>`;
+
+const badge=c=>`<span class="badge">${c.level} · ${c.label}</span>`;
+const smallHead=(to,label)=>link(to,icon('back')+label,'back');
+const nextLink=(to,text)=>link(to,text+icon('right'),'btn primary');
+function home(){
+ const current=byId[state.last];
+ const todayCount=today().length;
+ screenNode.innerHTML=`
+ <div class="hero"><div><div class="eyebrow">GPU ARCHITECTURE</div>
+ <h1>${current?'오늘도 한 걸음 더':'어디서 시작할까요?'}</h1>
+ <p class="sub">짧은 문제로 배우는 GPU 최적화 · 17개 단원, 50문제</p></div>
+ <div class="target">${svg(`<circle cx="25" cy="25" r="20" stroke="#e4e6f2" stroke-width="6" fill="none"/><circle cx="25" cy="25" r="20" pathLength="3" stroke-dasharray="${Math.min(todayCount,3)} 3" transform="rotate(-90 25 25)" stroke-linecap="round" stroke="#7355dd" stroke-width="6" fill="none"/><path fill="#ffb32b" d="${paths.star}" transform="translate(13 13)"/>`,'0 0 50 50','ring')}
+ <div><b>오늘의 목표</b><div class="sub">${todayCount>=3?'달성! '+todayCount+'문제 정답':todayCount+' / 3문제 정답'}</div></div></div></div>
+ ${current?`<div class="resume ${current.id[0]}"><div><span class="kicker">이어서 학습</span><b>${courseOf(current).label} · ${esc(current.title)}</b></div>${nextLink('q/'+current.id,'이어 풀기')}</div>`:''}
+ <div class="courses">${courses.map(c=>`<div class="course ${c.id}">
+ <a class="picture" href="#course/${c.id}" aria-label="${c.level} ${c.label} 경로 보기"><span class="badge">${c.level}</span>${art(c.id)}</a>
+ <div class="inside"><div class="row"><h2>${c.label}</h2><span class="eng">${c.en}</span></div>
+ <p class="sub">${c.copy}</p><div class="row mini"><span>${c.units.length}개 단원</span><b>${count(c.qs)} / ${c.qs.length}문제</b></div>${track(count(c.qs),c.qs.length)}
+ ${nextLink('course/'+c.id,count(c.qs)===c.qs.length?'다시 연습하기':c.qs.some(q=>item(q).tries)?'계속 학습하기':'학습 시작')}</div></div>`).join('')}</div>
+ <div class="homeTools">
+ ${link('review',icon('refresh')+`<div><b>오답 복습</b><span>${bank.filter(wrong).length}문제 · 다시 맞히면 완료</span></div>`+icon('right'),'tool')}
+ ${link('lab',icon('flask')+'<div><b>메모리 실험실</b><span>워프 시뮬레이션과 RTX 4090 실측</span></div>'+icon('right'),'tool')}
+ </div><div class="foot">첫 정답마다 10 XP · 진도는 이 브라우저에 저장됩니다. ${link('records','기록 관리','plain')}</div>`;
+}
+function course(c){
+ const next=startOf(c.qs);
+ const all=c.qs.every(done);
+ screenNode.innerHTML=`${smallHead('home','난이도 선택')}
+ <div class="courseHero"><div>${badge(c)}<h1>${c.label} 학습 경로</h1><span>${count(c.qs)} / ${c.qs.length}문제 완료</span></div>${art(c.id)}</div>
+ <div class="units">${c.units.map((qs,i)=>{
+ const completed=qs.every(done),now=qs.includes(next)&&!all;
+ return `<section class="unit${now?' now':''}"><div class="row"><div><span class="kicker">단원 ${i+1}　${completed?'완료':now?'추천':' '}</span><h2>${esc(qs[0].unit)}</h2></div>
+ ${link('lesson/'+qs[0].id,(completed?'다시 보기':'개념 학습')+icon('right'),now?'btn primary':'btn')}</div>
+ <div class="steps">${qs.map((q,j)=>`<a aria-label="${esc(q.title)} ${done(q)?'정답':wrong(q)?'오답':''}" href="#q/${q.id}" class="step ${done(q)?'done':wrong(q)?'miss':''}"><span>${done(q)?icon('tick'):wrong(q)?icon('refresh'):j+1}</span><b>${esc(q.title)}</b></a>`).join('')}</div>
+ </section>`;
+ }).join('')}</div>
+ <p class="foot">개념 학습부터 시작하거나 원하는 문제를 바로 선택하세요.</p>`;
+}
+function lesson(q){
+ const c=courseOf(q), qs=c.units.find(qs=>qs.includes(q)), b=briefs[qs[0].id];
+ const i=c.units.indexOf(qs);
+ screenNode.innerHTML=`<div class="narrow">${smallHead('course/'+c.id,c.label+' 학습 경로')}
+ <div class="lesson panel"><span class="eyebrow">${c.level}　/　단원 ${i+1}</span><h1>${esc(q.unit)}</h1>
+ <p class="prompt">${esc(b.idea)}</p><div class="rule"><b>${icon('book')} 풀이 원리</b><p>${esc(b.rule)}</p></div>
+ <h3>주의할 점</h3><p>${esc(b.watch)}</p>
+ <div class="row action"><span class="sub">${qs.length}문제　·　최대 ${qs.length*10} XP</span>${nextLink('q/'+startOf(qs).id,qs.every(done)?'다시 풀기':'문제 풀기')}</div></div></div>`;
+}
+function resultList(qs){
+ return `<div class="list">${qs.map(q=>link('q/'+q.id,`<span class="${q.id[0]}">${badge(courseOf(q))}</span><b>${esc(q.title)}</b><span class="tiny">${item(q).tries||0}회 시도</span>${icon('right')}`,'listitem')).join('')}</div>`;
+}
+function review(kind){
+ const tabs=[['wrong','오답',bank.filter(wrong)],['star','저장',stars()],['past','푼 문제',bank.filter(q=>item(q).tries)]];
+ const [id,label,qs]=tabs.find(t=>t[0]===kind)||tabs[0];
+ screenNode.innerHTML=`<h1>복습 노트</h1><p class="sub">틀린 문제를 다시 맞히면 오답 목록에서 빠집니다.</p>
+ <div class="tabs">${tabs.map(([k,l,list])=>link('review/'+k,l+' '+list.length,k===id?'btn primary':'btn')).join('')}</div>
+ ${qs.length?`<div class="row"><h2>${label} · ${qs.length}문제</h2>${nextLink('practice/'+id+'/'+qs[0].id,'순서대로 풀기')}</div>`+resultList(qs).replaceAll('#q/','#practice/'+id+'/'):
+ `<div class="panel"><p>${id==='wrong'?'다시 풀 오답이 없습니다.':id==='star'?'문제 위의 책갈피를 눌러 저장하세요.':'아직 푼 문제가 없습니다.'}</p>${nextLink('home','학습하러 가기')}</div>`}`;
+}
+function records(){
+ screenNode.innerHTML=`${smallHead('home','학습')}<h1>학습 기록</h1>
+ <div class="panel"><h2>${count(bank)}문제 완료 · 연속 ${streak()}일</h2>${track(count(bank),bank.length)}
+ <p class="sub">진도와 오답, 책갈피, 날짜별 정답을 한 파일로 보관할 수 있습니다. 개인 가설과 AI 채점 기록은 포함되지 않습니다.</p>
+ <div class="row"><button id="export">기록 내려받기</button><button id="import">기록 불러오기</button><input id="upload" hidden type="file" accept=".json"></div><p id="recmsg" role="status"></p></div>`;
+ el('export').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));
+ a.download='GPU-Lab-'+dayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ };
+ el('import').onclick=()=>el('upload').click();
+ el('upload').onchange=async e=>{
+ try{
+ const f=e.target.files[0];if(!f)return;
+ if(f.size>2000000)throw Error();
+ const data=JSON.parse(await f.text());
+ if(!Object.hasOwn(data,'last')||!(data.last===null||bank.some(q=>q.id===data.last))||!data.items||!data.days||Array.isArray(data.items)||Array.isArray(data.days)||typeof data.items!=='object'||typeof data.days!=='object')throw Error();
+ const clean=empty();clean.last=data.last;
+ for(const [id,v] of Object.entries(data.items)){
+ if(!bank.some(q=>q.id===id)||!v||!['ok','earned','star'].every(k=>v[k]===undefined||typeof v[k]==='boolean')||!Number.isSafeInteger(v.tries??0)||(v.tries??0)<0)throw Error();
+ clean.items[id]={ok:v.ok,earned:v.earned,star:v.star,tries:v.tries||0};
+ }
+ for(const [d,arr] of Object.entries(data.days)){
+ if(!/^\d{4}-\d\d?-\d\d?$/.test(d)||!Array.isArray(arr)||!arr.every(id=>bank.some(q=>q.id===id)))throw Error();
+ clean.days[d]=[...new Set(arr)];
+ }
+ if(confirm('현재 진도를 가져온 기록으로 교체할까요?')){state=clean;persist();header();records()}
+ }catch{el('recmsg').textContent='GPU Lab에서 내보낸 JSON 파일을 선택하세요.'}
+ };
+}
+function question(q,mode){
+ const c=courseOf(q), unit=c.units.find(u=>u.includes(q));
+ const idx=unit.indexOf(q), un=c.units.indexOf(unit);
+ const pool=mode?bank.filter(x=>mode==='wrong'?wrong(x):mode==='star'?item(x).star:item(x).tries):unit;
+ const following=pool.find(x=>bank.indexOf(x)>bank.indexOf(q));
+ const saved=item(q);
+ if(!mode){state.last=q.id;persist()}
+ const loc=mode?'practice/'+mode+'/':'q/';
+ const back=mode?'review/'+mode:'course/'+c.id;
+ const lessonId='lesson/'+unit[0].id;
+ const body=q.numeric?`<label class="num"><input id="number" autocomplete="off" inputmode="decimal" aria-label="수치 답안" placeholder="숫자 입력" maxlength="20"><b>${esc(q.suffix)}</b></label>`:
+ q.choices.map((txt,i)=>`<button type="button" class="choice" aria-pressed="false" data-i="${i}"><span>${i+1}</span><b>${esc(txt)}</b></button>`).join('');
+ screenNode.innerHTML=`<div class="narrow quiz">
+ <div class="row">${smallHead(back,mode?'복습 노트':c.label+' 학습 경로')}<span class="tiny">${q.id}　·　${q.numeric?'숫자 입력':'하나 선택'}</span>
+ <button id="bookmark" aria-pressed="${!!saved.star}" title="책갈피" aria-label="책갈피">${icon('mark')}</button></div>
+ ${mode?`<p class="eyebrow">복습　/　${esc(q.unit)}</p>`:`<div class="qtop"><b>${esc(q.unit)}</b>${track(idx+1,unit.length)}<span>${idx+1} / ${unit.length}</span></div>`}
+ <div class="panel question"><h1>${esc(q.title)}</h1><p class="prompt">${esc(q.prompt)}</p>
+ <form id="answer">${body}
+ <div class="row action"><button id="hint" type="button" aria-expanded="false">${icon('hint')} 힌트</button>
+ <button class="btn primary" id="submit" disabled>정답 확인 ${icon('right')}</button></div>
+ <div class="rule" hidden id="hintText">${esc(q.hint)}</div></form>
+ <div id="feedback" role="status"></div></div>
+ <div id="extra"></div></div>`;
+ const options=[...screenNode.querySelectorAll('.choice')];
+ const mark=el('bookmark');
+ mark.onclick=()=>{
+ const data=state.items[q.id]??={};
+ data.star=!data.star;mark.setAttribute('aria-pressed',data.star);persist();
+ };
+ el('hint').onclick=()=>{
+ const tip=el('hintText');
+ tip.hidden=!tip.hidden;
+ el('hint').setAttribute('aria-expanded',!tip.hidden);
+ };
+ let choice=null, answered=false;
+ if(q.numeric){
+ el('number').oninput=e=>{
+ let s=e.target.value.trim();
+ if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','');
+ choice=/^\d+(\.\d+)?$/.test(s)?Number(s):null;
+ el('submit').disabled=choice===null;
+ };
+ }
+ options.forEach((b,i)=>b.onclick=()=>{
+ choice=i;options.forEach(o=>o.setAttribute('aria-pressed',o===b));
+ el('submit').disabled=false;
+ });
+ el('answer').onsubmit=e=>{
+ e.preventDefault();
+ if(choice===null||answered)return;
+ answered=true;
+ const right=choice===q.answer;
+ const it=state.items[q.id]??={};
+ const xp=right&&!it.earned;
+ it.tries=(it.tries||0)+1;it.ok=right;
+ if(right){
+ it.earned=true;
+ const day=state.days[dayKey()]??=[];
+ if(!day.includes(q.id))day.push(q.id);
+ }
+ const nextUnit=c.units[un+1];
+ const status=unit.every(done);
+ const unresolved=unit.find(x=>!done(x));
+ const next=following||unresolved||nextUnit?.[0];
+ if(!mode)state.last=(next||c.qs.find(x=>!done(x)))?.id||null;
+ persist();header();
+ options.forEach((b,i)=>{
+ b.disabled=true;
+ if(i===q.answer)b.classList.add('right');
+ else if(i===choice)b.classList.add('bad');
+ });
+ if(q.numeric)el('number').disabled=true;
+ el('submit').hidden=true;
+ const [ref,url]=resources[q.ref];
+ const nextButton=mode?
+ (following?nextLink(loc+following.id,'다음 복습'):nextLink(back,'복습 노트로')):
+ following?nextLink('q/'+following.id,'다음 문제'):
+ unresolved?nextLink('q/'+unresolved.id,wrong(unresolved)?'오답 다시 풀기':'남은 문제 풀기'):
+ nextUnit?nextLink('lesson/'+nextUnit[0].id,'다음 단원'):nextLink(back,'학습 경로로');
+ const msg=right?('정답입니다'+(xp?'　+10 XP':'')):'다시 살펴봐요';
+ const answerText=q.numeric?q.answer+' '+q.suffix:(q.answer+1)+'번 · '+q.choices[q.answer];
+ const feedback=el('feedback');
+ feedback.innerHTML=`<div class="verdict ${right?'correct':'incorrect'}">
+ <b class="message">${icon(right?'tick':'refresh')}${msg}</b>
+ <p><strong>정답　${esc(answerText)}</strong></p><p>${esc(q.explain)}</p>
+ <a target="_blank" rel="noreferrer" href="${esc(url)}">근거 · ${q.ref} ${esc(ref)} ↗</a>
+ ${q.id==='B03'?link('lab','RTX 4090 실측과 비교하기 →','lablink'):''}
+ </div>
+ ${status&&!mode&&!following?`<div class="passed">${icon('star')} ${c.qs.every(done)?c.level+' 과정 완료!':(un+1)+'단원 완료!'}</div>`:''}
+ <div class="row action">${link(lessonId,'개념 다시 보기','plain')}${nextButton}</div>`;
+ el('extra').innerHTML=`<details class="study"><summary>연구 질문 · 내 가설과 로컬 점검</summary><div id="coach"></div></details>`;
+ mountMentor(el('coach'),q);
+ const retry=feedback.querySelector('a[href="'+location.hash+'"]');
+ if(retry)retry.onclick=event=>{event.preventDefault();route()};
+ feedback.scrollIntoView({block:'nearest'});
+ };
+}
+function library(){
+ screenNode.innerHTML=`<h1>자료실</h1><p class="sub">풀이와 연결된 실습, 모델 유도, 실측과 출처를 확인하세요.</p>`+
+ [['실습과 측정',0,3],['학습 자료',3,7]].map(([heading,start,end])=>`<h2>${heading}</h2><div class="list">${Object.entries(docs).slice(start,end).map(([id,name])=>link(id,icon('book')+`<b>${name}</b>`+icon('right'),'listitem')).join('')}</div>`).join('');
+}
+function route(){
+ const [view,key,sub]=location.hash.slice(1).split('/');
+ const c=courses.find(c=>c.id===key);
+ const q=bank.find(q=>q.id===(view==='practice'?sub:key));
+ const reading=Object.hasOwn(docs,view);
+ const tab=reading?'library':['review','practice'].includes(view)?'review':['lab','library'].includes(view)?view:'home';
+ for(const l of document.querySelectorAll('nav a'))l.classList.toggle('on',l.hash==='#'+tab);
+ document.querySelectorAll('main>article').forEach(a=>a.hidden=a.id!==view);
+ el('lab').hidden=view!=='lab';
+ screenNode.hidden=reading||view==='lab';
+ screenNode.replaceChildren();
+ screenNode.className=c?.id||q?.id[0]||'';
+ if(!screenNode.hidden){
+ if(view==='course'&&c)course(c);
+ else if(view==='lesson'&&q)lesson(q);
+ else if(view==='q'&&q)question(q);
+ else if(view==='practice'&&q&&['wrong','past','star'].includes(key))question(q,key);
+ else if(view==='review')review(key);
+ else if(view==='records')records();
+ else if(view==='library')library();
+ else home();
+ }
+ document.title='GPU Lab · '+(reading?docs[view]:view==='lab'?'실험실':screenNode.querySelector('h1')?.textContent||'학습');
+ header();window.scrollTo(0,0);
+}
+mountMentor(el('labnote'));
+window.addEventListener('hashchange',route);
+route();
+
+</script>
+<footer><span id="offline" role="status">오프라인 저장 확인 중</span>
+<details><summary>홈 화면에 앱 설치하기</summary>
+<p>Android는 Chrome 메뉴에서 홈 화면에 추가 → 설치를 선택하세요. iPhone은 Safari에서 공유 → 홈 화면에 추가를 선택하세요.</p>
+<p>설치 후 홈 화면에서 한 번 열어 오프라인 준비 완료를 확인하세요. 진도는 기기마다 따로 저장됩니다.</p></details>
+<button id="install" hidden>앱 설치</button></footer>
+<script>
+const statusText=document.getElementById('offline');
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ navigator.serviceWorker.register('./sw.js').then(async reg=>{
+  const task=reg.installing;
+  if(task)task.addEventListener('statechange',()=>{
+   if(task.state==='redundant'&&!reg.active)statusText.textContent='오프라인 저장 실패 · 인터넷 연결 후 새로고침하세요';
+  });
+  await navigator.serviceWorker.ready;
+  statusText.textContent='오프라인 준비 완료 · 외부 참고 링크는 인터넷 필요';
+ }).catch(()=>statusText.textContent='오프라인 저장 실패 · 브라우저 설정을 확인하세요');
+}else statusText.textContent='파일로 실행 중이거나 오프라인 저장을 지원하지 않는 브라우저입니다.';
+const installBtn=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();installBtn.hidden=false;
+ installBtn.onclick=async()=>{installBtn.hidden=true;await e.prompt()};
+});
+window.addEventListener('appinstalled',()=>installBtn.hidden=true);
+</script></body></html>
